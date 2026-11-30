@@ -112,7 +112,23 @@ def load_skills():
         cm = re.search(r'^- 攻击大类:(C\d+)', s, re.M)
         if cm:
             cat = cm.group(1)
-        docs[parts[-1]] = {'path': rel, 'cat': cat, 'meta': meta, 'body': s}
+        # references/ 目录 与 根目录下 reference*.md 单文件 都是 CVE 正文的高发载体
+        # (offensive-deserialization 用后者: reference.md 列着 CVE-2023-46604 等在册清单)。
+        # 它们不进检索语料但可进实体字典: 裸 CVE 查询走 L0 置顶该 skill, 否则这类查询无任何词面锚点
+        ref_paths = []
+        rdir = os.path.join(dp, 'references')
+        if os.path.isdir(rdir):
+            for rp, _, rfiles in os.walk(rdir):
+                ref_paths += [os.path.join(rp, rf) for rf in rfiles if rf.endswith('.md')]
+        ref_paths += [os.path.join(dp, rf) for rf in files if re.match(r'^reference.*\.md$', rf)]
+        refs = ''
+        for p in ref_paths:
+            # extra-skill 里有 23 个 references 是悬空的坏软链(指向不存在文件), 跳过
+            try:
+                refs += '\n' + io.open(p, encoding='utf-8', errors='replace').read()
+            except OSError:
+                continue
+        docs[parts[-1]] = {'path': rel, 'cat': cat, 'meta': meta, 'body': s, 'refs': refs}
     return docs
 
 
@@ -122,21 +138,29 @@ def main():
 
     # ---- CVE 实体: 正则命中即登记, skills = 命中的 skill 列表 ----
     cve_map = collections.defaultdict(list)
+    cve_ref_map = collections.defaultdict(list)   # 只在 references/ 命中的 CVE(弱证据)
     cve_ctx = {}
     for slug, d in docs.items():
         hits = set()
         for src in (slug, d['meta'].get('name', ''), d['meta'].get('description', ''), d['body'][:2000]):
             for m in CVE_RE.findall(src or ''):
                 hits.add(m.upper())
+        ref_hits = set(m.upper() for m in CVE_RE.findall(d['refs'])) if d['refs'] else set()
         for cve in hits:
             cve_map[cve].append(slug)
             if cve not in cve_ctx:                       # 记录首次命中上下文供人工校验
                 idx = d['body'].upper().find(cve)
                 cve_ctx[cve] = d['body'][max(0, idx - 40):idx + 60].replace('\n', ' ')
+        for cve in ref_hits - hits:
+            cve_ref_map[cve].append(slug)
     for cve in sorted(cve_map):
         entities.append({'type': 'cve', 'value': cve, 'aliases': [],
                          'skills': sorted(cve_map[cve]),
                          'provenance': 'regex:SKILL.md', 'confidence': 1.0})
+    for cve in sorted(cve_ref_map):
+        entities.append({'type': 'cve', 'value': cve, 'aliases': [],
+                         'skills': sorted(cve_ref_map[cve]),
+                         'provenance': 'regex:references', 'confidence': 0.9})
 
     # ---- tool 实体: tool-skills 的工具名 = 该 skill 的精确触发别名 ----
     n_tool = 0
@@ -213,14 +237,15 @@ def main():
             cats[d['cat']].append(slug)
 
     out = {'version': 'v1', 'generated_from': 'skill corpus internal mining + curated hall-of-fame (eval isolated)',
-           'counts': {'cve': len(cve_map), 'tool_alias': n_tool, 'curated': n_curated,
-                      'curated_vuln': n_vuln, 'curated_product': n_prod, 'categories': len(cats)},
+           'counts': {'cve': len(cve_map), 'cve_references': len(cve_ref_map), 'tool_alias': n_tool,
+                      'curated': n_curated, 'curated_vuln': n_vuln, 'curated_product': n_prod,
+                      'categories': len(cats)},
            'entities': entities,
            'category_routes': {k: sorted(v) for k, v in sorted(cats.items())}}
     io.open(OUT, 'w', encoding='utf-8', newline='\n').write(
         json.dumps(out, ensure_ascii=False, indent=1))
-    print('实体总数 {0}: CVE {1} / 工具别名 {2} / 策展 {3} / 漏洞俗名 {5} / 大类 {4}'.format(
-        len(entities), len(cve_map), n_tool, n_curated, len(cats), n_vuln))
+    print('实体总数 {0}: CVE {1} (+{6} 仅references) / 工具别名 {2} / 策展 {3} / 漏洞俗名 {5} / 大类 {4}'.format(
+        len(entities), len(cve_map), n_tool, n_curated, len(cats), n_vuln, len(cve_ref_map)))
     print('多 skill 共享的 CVE(高价值路由):')
     for cve in sorted(cve_map):
         if len(cve_map[cve]) > 1:

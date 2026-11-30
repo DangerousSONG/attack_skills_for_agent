@@ -3,6 +3,7 @@
  "generated_from": "skill corpus internal mining + curated hall-of-fame (eval isolated)",
  "counts": {
   "cve": 123,
+  "cve_references": 161,
   "tool_alias": 0,
   "curated": 43,
   "curated_vuln": 3,
@@ -488,16 +489,14 @@
   {
    "type": "cve",
    "value": "CVE-2021-44228",
-   "aliases": [
-    "log4j 漏洞"
-   ],
+   "aliases": [],
    "skills": [
     "jndi-injection",
     "log4j-scan-cve",
     "logmepwn-log4j-mass",
     "rext-exploit-db"
    ],
-   "provenance": "regex:SKILL.md+curated",
+   "provenance": "regex:SKILL.md",
    "confidence": 1.0
   },
   {
@@ -1264,6 +1263,1665 @@
    "confidence": 1.0
   },
   {
+   "type": "cve",
+   "value": "CVE-2008-4250",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2010-3962",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2013-0156",
+   "aliases": [],
+   "skills": [
+    "sharp-edges"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2013-2251",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2014-0160",
+   "aliases": [
+    "心脏出血",
+    "心脏滴血"
+   ],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-tls-attacks"
+   ],
+   "provenance": "regex:references+curated",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2014-6271",
+   "aliases": [],
+   "skills": [
+    "cmdi-command-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2015-2291",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2015-4852",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2015-7501",
+   "aliases": [],
+   "skills": [
+    "exploiting-insecure-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-1897",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-1898",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-3714",
+   "aliases": [],
+   "skills": [
+    "cmdi-command-injection",
+    "offensive-rce",
+    "upload-insecure-files"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-5195",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape",
+    "offensive-linux-privesc",
+    "offensive-race-condition",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-6662",
+   "aliases": [],
+   "skills": [
+    "scanning-network-with-nmap-advanced"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-5638",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-5754",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-7525",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-9791",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-9805",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-0114",
+   "aliases": [],
+   "skills": [
+    "performing-jwt-none-algorithm-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-1000861",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-1002200",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-11776",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-16152",
+   "aliases": [],
+   "skills": [
+    "sharp-edges"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-16487",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-8033",
+   "aliases": [],
+   "skills": [
+    "offensive-parameter-pollution"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-0193",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-0232",
+   "aliases": [],
+   "skills": [
+    "conducting-network-penetration-test"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-0708",
+   "aliases": [],
+   "skills": [
+    "shodan-reconnaissance"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-10744",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-15548",
+   "aliases": [],
+   "skills": [
+    "sharp-edges"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-16411",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-18845",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-18935",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-2054",
+   "aliases": [],
+   "skills": [
+    "linux-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-2725",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-5736",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "container-escape-techniques",
+    "offensive-container-escape",
+    "offensive-race-condition",
+    "offensive-toctou"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-6340",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-0796",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-11724",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-15257",
+   "aliases": [],
+   "skills": [
+    "container-escape-techniques",
+    "offensive-container-escape"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-1938",
+   "aliases": [],
+   "skills": [
+    "offensive-rce",
+    "path-traversal-lfi",
+    "unauthorized-access-common-services"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-36188",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-8203",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-9385",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-9484",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21551",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21978",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-22204",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-24105",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-26084",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-30892",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-3129",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-31728",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-34527",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations",
+    "offensive-windows-privesc"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-3493",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-4034",
+   "aliases": [],
+   "skills": [
+    "offensive-linux-privesc"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-40444",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-41091",
+   "aliases": [],
+   "skills": [
+    "offensive-race-condition"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-41773",
+   "aliases": [],
+   "skills": [
+    "offensive-parameter-pollution",
+    "offensive-request-smuggling",
+    "performing-external-network-penetration-test",
+    "scanning-network-with-nmap-advanced"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-42013",
+   "aliases": [],
+   "skills": [
+    "performing-external-network-penetration-test"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-44228",
+   "aliases": [
+    "log4j 漏洞"
+   ],
+   "skills": [
+    "offensive-rce",
+    "performing-external-network-penetration-test",
+    "shodan-reconnaissance"
+   ],
+   "provenance": "regex:references+curated",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0185",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "pwn-chain"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0492",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "container-escape-techniques"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0778",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0811",
+   "aliases": [],
+   "skills": [
+    "container-breakout"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0847",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape",
+    "offensive-linux-privesc",
+    "offensive-rce",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-21824",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-21894",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22583",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22947",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection",
+    "recon-and-methodology"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22965",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-24521",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-2588",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-26134",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-31146",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-31629",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-32250",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-34718",
+   "aliases": [],
+   "skills": [
+    "offensive-bug-identification",
+    "offensive-crash-analysis",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-37969",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-4037",
+   "aliases": [],
+   "skills": [
+    "race-condition"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-44268",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-46689",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-0386",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-21716",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-21768",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes",
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-2255",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-22578",
+   "aliases": [],
+   "skills": [
+    "offensive-sqli"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-23376",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-2640",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-28252",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32233",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32315",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32369",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32629",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-34362",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-35086",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-36802",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-38545",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-38831",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-4155",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-44487",
+   "aliases": [],
+   "skills": [
+    "http2-specific-attacks",
+    "offensive-fast-checking",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-45853",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-46604",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-4863",
+   "aliases": [],
+   "skills": [
+    "offensive-basic-exploitation",
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-50969",
+   "aliases": [],
+   "skills": [
+    "offensive-waf-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-6690",
+   "aliases": [],
+   "skills": [
+    "offensive-race-condition"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-0012",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-1086",
+   "aliases": [],
+   "skills": [
+    "offensive-crash-analysis"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-1709",
+   "aliases": [],
+   "skills": [
+    "building-vulnerability-scanning-workflow"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21338",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes",
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21626",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "offensive-container-escape",
+    "offensive-toctou"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21762",
+   "aliases": [],
+   "skills": [
+    "building-vulnerability-scanning-workflow"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-22195",
+   "aliases": [],
+   "skills": [
+    "offensive-ssti"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-23653",
+   "aliases": [],
+   "skills": [
+    "container-breakout"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-26218",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-27130",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-27316",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-28752",
+   "aliases": [],
+   "skills": [
+    "offensive-ssrf"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-2883",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-29510",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-2961",
+   "aliases": [],
+   "skills": [
+    "cmdi-command-injection",
+    "path-traversal-lfi"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-30088",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-3400",
+   "aliases": [],
+   "skills": [
+    "building-vulnerability-scanning-workflow"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-34102",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-34517",
+   "aliases": [],
+   "skills": [
+    "offensive-sqli"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-36401",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-38063",
+   "aliases": [],
+   "skills": [
+    "offensive-crash-analysis",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-38217",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-39338",
+   "aliases": [],
+   "skills": [
+    "offensive-ssrf"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-44243",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-46507",
+   "aliases": [],
+   "skills": [
+    "offensive-ssti"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-47606",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-47614",
+   "aliases": [],
+   "skills": [
+    "offensive-graphql"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-48514",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-49019",
+   "aliases": [],
+   "skills": [
+    "exploiting-adcs-with-certipy"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-49076",
+   "aliases": [],
+   "skills": [
+    "offensive-edr-evasion"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-49138",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-53150",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-53677",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-53900",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-54150",
+   "aliases": [],
+   "skills": [
+    "exploiting-jwt-algorithm-confusion-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-57169",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-6768",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-7971",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-9474",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-11001",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24071",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24983",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24993",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-29824",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-31133",
+   "aliases": [],
+   "skills": [
+    "escaping-containers-to-host"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-37778",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-41242",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-47827",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-52915",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53136",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53770",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53771",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-57733",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-21933",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
    "type": "tool",
    "value": "exploiting-sql-injection-with-sqlmap",
    "aliases": [
@@ -1842,19 +3500,6 @@
    ],
    "skills": [
     "exploiting-ms17-010-eternalblue-vulnerability"
-   ],
-   "provenance": "curated:manual",
-   "confidence": 1.0
-  },
-  {
-   "type": "cve",
-   "value": "CVE-2014-0160",
-   "aliases": [
-    "心脏出血",
-    "心脏滴血"
-   ],
-   "skills": [
-    "offensive-tls-attacks"
    ],
    "provenance": "curated:manual",
    "confidence": 1.0

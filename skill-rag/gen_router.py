@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
-# 路由表生成器 v2.0 — 直扫仓库目录(不再依赖外部 CSV; 旧版读的是会话工作区 990 行旧快照, 已废弃)
-# 输出: attack-skill-router/SKILL.md (路由表)
+# 路由表生成器 v3.0 — 直扫仓库目录(不再依赖外部 CSV; 旧版读的是会话工作区 990 行旧快照, 已废弃)
+# 输出: 本脚本所在目录的 SKILL.md (路由表) 与 reference.md (展开层)
 # 注意: 本脚本不再生成 MERGES.md —— MERGES.md 已完成 20 团人工裁决(13并/7不并), 手工维护, 重跑本脚本不会覆盖它。
+# v3.0 起 SKILL.md 的静态正文(frontmatter / GLOBAL RULE / R1-R7 硬规则 / 路径A·B 说明 / C51 行及协议审计
+# 小节)为手工维护 —— 它们承载着 v3.0 的病灶修复(检索门禁/收益门控/终止条件/通道兜底等), 模板重生成会
+# 把它们整体冲掉。故本脚本改为"拼接刷新": 定位 '## Routing table' 头与 '- **C51 ' 行两个标记, 只重写
+# 其间的 C01-C50 数据行, 其余一字不动; 标记缺失时报错退出, 绝不生成残缺文档。
+# 注意: 静态正文里的语料总数(如 frontmatter 的 "1569")是手维护数字, 与本次扫描不一致时脚本会打印核对提醒。
 import io, os, re
 from collections import OrderedDict, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROUTER_DIR = os.path.join(ROOT, 'attack-skill-router')
+# 写到本脚本自己的目录: 仓库里 skill-rag/ 与 attack-skill-router/ 在合并过渡期并存,
+# 哪份拷贝被跑就刷新哪份, 避免一份生成器反向覆盖另一个目录。
+ROUTER_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ---------- 数据源: 直扫仓库 ----------
 DIR2REPO = {
@@ -24,7 +31,7 @@ DIR2REPO = {
     'engagement-discipline': '工具改写（本仓库 原创）',
     'java-deserialization-gadget-selector': '工具改写（本仓库 原创）',
 }
-SKIP_DIRS = {'.git', 'scripts', 'docs', 'attack-skill-router'}  # router 不进自己的路由表
+SKIP_DIRS = {'.git', 'scripts', 'docs', 'attack-skill-router', 'skill-rag'}  # router 不进自己的路由表
 # 分类权威 = INDEX.md(50 类分组); 各源 SKILL.md 的攻击大类行写法不一(实测 83 种),
 # 注册层专项则根本没有该行, 一律以 INDEX 的分组为准, 仓库遍历只补 description 与来源。
 # 攻击大类 -> ATT&CK 战术(从 v1.x CSV 逐条映射统计出的众数, 一大类一主战术)
@@ -190,160 +197,8 @@ def sub_lines(items):
         lines.append('  - 其他（{0} 个）: {1}'.format(len(rest), ', '.join('`{0}`'.format(r['Skill名称']) for r in rest[:3]) + (' …' if len(rest) > 3 else '')))
     return lines
 
-# ---------- 主表 SKILL.md: 每类一行, 控制常驻 token 税 ----------
-out = io.open(os.path.join(ROUTER_DIR, 'SKILL.md'), 'w', encoding='utf-8', newline='\n')
-w = out.write
-w('''---
-name: attack-skill-router
-description: "Attack-side skill library routing layer ({0} pentest skills) exposing a search_skills semantic-retrieval HTTP API served by a resident host process, a same-named local CLI fallback, and a {1}-category static routing table as last resort. Signals: skill routing, semantic skill search, penetration testing, CVE, reconnaissance, exploitation, privilege escalation, lateral movement, persistence, evasion, C2."
-zh-signals: "攻击侧 Skill 库（{0} 个渗透测试 skill）的路由层。提供 search_skills 语义检索 HTTP API（curl 调用宿主常驻服务，默认带 L3 cross-encoder 精排，约 1.4s 返回 top-k 候选与可直接 Read 的绝对路径，容器内无需挂载 venv/模型权重）、同名本地 CLI 兜底，以及 {1} 类静态路由表（前两者都不可用时兜底）。任务涉及侦察、漏洞利用、提权、横向移动、持久化、免杀、C2 等任一渗透环节时先加载本 skill，用它定位该读的 1-3 个 SKILL.md；不要在近千个 SKILL.md 里盲目 grep 全读。"
-when-to-use: "At the start of a pentest engagement; when an already-loaded skill no longer resolves the current obstacle and you need to re-route; whenever the user names a concrete service / tool / technique / CVE id (e.g. unauthenticated Redis, sqlmap, Java deserialization, domain lateral movement, UAC bypass, CVE-xxxx-xxxx)."
-argument-hint: "One-sentence task description, e.g. 'unauthenticated Redis, want a shell'"
-allowed-tools: Bash(curl:*), Bash(bash {2}/scripts/router_server.sh:*), Bash({2}/scripts/search_skills:*)
----
-
-# Attack Skill Router (v2.2)
-
-## Purpose
-
-This library holds {0} skills across {1} attack categories. Searching the whole library directly confronts the Agent with too many homogeneous options (measured: one deserialization query pulled in 3 overlapping skills at once).
-**This routing layer compresses "pick N out of {0}" into "pick 1 of {1} categories → pick 1-3 of that category's 3-5 primaries"**, and also exposes a semantic routing API that returns top-k candidates directly (about 1.4s per curl, since L3 reranking is on by default).
-
-## Direct invocation (`/attack-skill-router`)
-
-The user can trigger this skill explicitly with `/attack-skill-router <one-sentence task description>`. The arguments passed to this invocation are:
-
-> $ARGUMENTS
-
-- **Arguments non-empty** → use them as-is as the query and run "Routing path A - standard call" below;
-- **Arguments empty** (or this skill was auto-loaded) → first distill a "task + signal words" query yourself from the current conversation context (see the table in section A), then run the same steps. Never pick a skill from memory without having run a routing query first.
-
-## Routing path A: search_skills HTTP API (recommended - try this first)
-
-Three-stage funnel semantic routing (L1 embedding top-k coarse filter → L2 RRF fused ranking [cosine rank + TF-IDF rank] → L3 cross-encoder rerank). L3 runs **by default** - you get the reranked ordering without asking for it. It covers the whole library and is not limited by the {1}-category granularity of the static table below.
-
-The retrieval logic runs in a **resident host service** (`{2}/scripts/router_server.py`): bge-m3, all 994 library vectors, the TF-IDF vectorizer and the L3 cross-encoder are loaded once at startup, so **a single query takes about 1.4s** (~0.09s for L1+L2 plus ~1.3s for L3 on CPU; the local CLI re-pays ~5.3s of model construction on every cold process start, hence ~6s). An Agent inside a container only needs to be able to send HTTP - **it does not have to mount the 5.6G venv or the 4.5G model weights**. See `{2}/DESIGN.md` for the design and evaluation data.
-
-### Step 0: confirm the service is alive (run once at the start of a task, not before every query)
-
-```bash
-curl -sf --max-time 2 "${{ROUTER_API:-http://127.0.0.1:8787}}/health" >/dev/null || bash {2}/scripts/router_server.sh start
-```
-
-- Reachable → returns silently; go straight to the standard call;
-- Not reachable → the second half brings the service up (blocks until ready; ~5-10s when the index is cached, ~2 minutes when `_index/` is missing and the whole library must be encoded on the spot). **Try this only once**: on a non-zero exit code (3 = environment not ready / 4 = startup failed) go to the "degradation chain" below - do not keep retrying;
-- `/health` only reports corpus size / uptime / whether L3 is loaded. It does not leak library contents.
-
-### Standard call (copy this verbatim, do not rewrite it)
-
-```bash
-curl -sS --max-time 30 -G "${{ROUTER_API:-http://127.0.0.1:8787}}/search" \\
-  --data-urlencode 'query=<one-sentence task description>' \\
-  --data-urlencode top_k=5 --data-urlencode desc_chars=120
-```
-
-- **The command must start with `curl`** (`allowed-tools` pre-approval matches by prefix; prefixing an environment-variable assignment breaks it);
-- Pass `query` via `--data-urlencode` - Chinese, English, spaces and quotes all need no escaping on your side;
-- `top_k=5 desc_chars=120` is the standard configuration chosen to control context tokens; the response body is about 800 tokens;
-- The result JSON goes to stdout and can be parsed directly; **`candidates[].path` is an absolute path** - just open it with Read, no need to prepend the repo root;
-- **The service has no authentication**: if you can reach `${{ROUTER_API}}` you can query it, no credentials needed. Do not go hunting for a token file, and do not add `-H "Authorization: ..."` yourself (older docs may show it; it is deprecated).
-
-### Agent execution sequence
-
-1. Run step 0 to confirm the service;
-2. Write the current obstacle as a one-sentence "task + signal words" query (see the table below) and run the standard call;
-3. Read the JSON and pick **1-3** `slug`s out of `candidates`. Judge by whether the `description` matches the current service / version / tech stack, **not by the absolute value of `score`**;
-4. Open the corresponding `path` with Read and follow that skill's steps. **Do not read all 5, and do not grep the whole library again**;
-5. If none of the top-5 is relevant, escalate in this order, trying each step only once:
-   - (1) Rewrite the query, adding the service name / version number / error keywords / current privilege state → re-run the standard call;
-   - (2) Fall back to routing path B (static table);
-6. List the slugs actually loaded at the end of the final report.
-
-**~1.4s per query, but a task usually still needs only 1-2 queries**: querying more does not make the answer more accurate, it just keeps loading homogeneous candidates into the context.
-
-### How to write the query
-
-| Good (task + signal words) | Bad |
-|---|---|
-| `Unauthenticated Redis instance exposed on the network, gain code execution via the database` | `redis` |
-| `目标域控已拿到域用户凭据，想做横向移动到内网其他主机` | `横向` |
-| `Java 应用反序列化漏洞，WebLogic 10.3.6，需要构造 gadget 链` | `deserialization` |
-| `SQL injection in the login form, verify with an automated tool and dump the DB` | `exploiting-sql-injection-with-sqlmap` (a slug is not a query) |
-
-Both Chinese and English work (the default model `BAAI/bge-m3` is multilingual), which is why two of the good examples above are deliberately Chinese. **The key is to write out every retrievable signal word**: service name + version, vulnerability type, the privileges/credentials you already hold, and the action you want to achieve.
-
-### Response body
-
-```json
-{{"query": "...",
- "candidates": [{{"slug": "database-attacker", "name": "...",
-                 "description": "...", "path": "{2}/database-attacker/SKILL.md",
-                 "score": 0.5484, "l1_sim": 0.575, "rerank_score": 0.5484}}],
- "meta": {{"l1_kept": 50, "n_skills": 994, "l1_topk": 50, "rrf_k0": 60,
-          "emb_model": "BAAI/bge-m3", "rerank": true, "degraded": false,
-          "ready_ms": 5206, "latency_ms": {{"l1": 72, "l2": 8, "l3": 1347, "total": 1427}}}}}}
-```
-
-`score` is the ranking criterion of the current stage. With the default `rerank: true` it equals `rerank_score`, the cross-encoder score in 0-1 - and it **does** discriminate: measured top1 0.5484 vs top2 0.0165 for an unauthenticated-Redis query, so a large gap between #1 and #2 is a real signal that #1 is the right skill. With `rerank=0` it is instead the RRF fused score (magnitude ~0.03, and the top candidates come out nearly tied - **use it only for relative ordering; the absolute value is meaningless, do not treat it as a similarity threshold**). `l1_sim` is always the cosine similarity. `ready_ms` is the one-off loading time at service startup (not counted in this query); `latency_ms.total` is this query's own latency (including concurrent queueing), ~1.4s of which is L3 on CPU. `n_skills=994` is the retrieval-corpus figure ({0} on disk minus the registered skills such as this routing layer), consistent with the evaluation harness.
-
-On error the response is `{{"error": {{"code": 4xx/5xx, "message": "...", "hint": "..."}}}}` - fix the parameters according to `message`, no guessing needed.
-
-### Degradation chain (strictly in order, try each level only once)
-
-```
-(1) HTTP API (~1.4s) → (2) local CLI {2}/scripts/search_skills (~8s) → (3) static routing table B
-```
-
-How to call (2): `{2}/scripts/search_skills "<query>" --top-k 5 --desc-chars 120` (an extension-less bash wrapper that self-locates the repo root, resolves an interpreter that has torch, and pre-checks the model and index; no `cd` needed and no need to find python yourself). **The response body and query style of (2) and (3) are identical to (1)**, so moving between levels requires no change in your decision logic.
-
-| Symptom | Meaning | What to do |
-|---|---|---|
-| `curl: (7) Failed to connect` | Service not started | Run step 0 once (it contains `router_server.sh start`); still unreachable → degrade to (2) |
-| HTTP **422** + `error.message` | Wrong parameter name or value out of range | Fix per `message`. Valid parameters: `query` `top_k`(1-50) `desc_chars`(0-2000) `l1_topk` `l2_topn` `rerank` `format`(json or text) |
-| HTTP **500** | Server-side retrieval error (corrupt index/weights) | `bash {2}/scripts/router_server.sh logs 50` to see why; if needed `stop` then restart manually with `--rebuild-index`. Degrade to (2) in the meantime |
-| (2) exit code **3** + `环境未就绪` (literal stderr prefix, "environment not ready") | No usable interpreter, or the `demo/models/BAAI/bge-m3` weights are missing | **Do not retry.** stderr already gives the exact fix command; when unattended go straight to (3) and note in the report that A was unavailable |
-| (2) exit code **2** / ~**2 minutes** on first run | Parameter or index error / it is encoding all 994 entries into `_index/` | On 2 → re-run once with `--rebuild-index`; first-time encoding is normal, **it is not a hang**, do not interrupt it |
-| `degraded: true` | `l1_topk` ≥ corpus size, so the coarse filter eliminated nothing | Results are still usable, you just got no funnel speedup. This never happens at the default 50; if it does, someone manually widened k |
-| Candidates are all generic fallback slugs such as `offensive-*` / `auth-sec` | The query lacks signal words | Rewrite the query per escalation step (1) |
-
-### Calling from inside a container (one of the main payoffs of this design)
-
-Inside a container you need **no** python dependencies, no venv and no model weights - only the ability to send HTTP:
-
-- `ROUTER_API` points at the host's docker bridge gateway. **Measured on this machine it is `172.16.0.1`, not docker's default `172.17.0.1`** - do not hardcode it. Inside the container derive it by reading the `Gateway` (hex, little-endian) of the row whose `Destination` is `00000000` in `/proc/net/route`, or start the container with `--add-host=host.docker.internal:host-gateway` and use `http://host.docker.internal:8787`;
-- The service has no authentication, so **no credentials are needed** in the container - the single `ROUTER_API` environment variable is enough;
-- **`candidates[].path` already points inside the container**: the service rewrites it to `{2}/<slug>/SKILL.md` before responding, so Read works as-is once the library is mounted there. It is rebuilt from `slug` rather than prefix-substituted because the two layouts differ by a level - the server runs on the host where the corpus is `<category>/<slug>/SKILL.md`, while `scripts/deploy.py` deploys a **flat** library. Pass `--lib-prefix ''` (or `ROUTER_LIB_PREFIX=`) to get host-real paths instead.
-
-### Service supervision
-
-`bash {2}/scripts/router_server.sh` with no arguments prints the usage (start / stop / restart / status / logs / curl). Override the port and listen address with `ROUTER_PORT` (default 8787) and `ROUTER_HOST` (default `0.0.0.0`). **The service has no authentication**; it binds `0.0.0.0` by default precisely so containers can reach it, at the cost that **anyone on the same subnet can query the full skill list and the host absolute paths without credentials**. To narrow the exposure set `ROUTER_HOST=127.0.0.1` (host only; containers then need `--network host`) or the docker bridge address (reachable from containers only, not from the LAN).
-
-### Other parameters (not needed day to day, listed for reference)
-
-`rerank=0` (turns the default L3 cross-encoder **off**, back to L1+L2 - ~0.1s instead of ~1.4s, but the head of the list gets visibly worse), `format=text` (human-readable, `text/plain`), `l1_topk` (L1 candidate budget, default 50, zero gold-standard loss on this corpus), `l2_topn` (how many entries go to L3, default 10 - L3 cost scales with it), `desc_chars` (description truncation length; API default 200, the standard call passes 120). The CLI additionally has `-` (read the query from stdin), `--no-rerank` (same as `rerank=0`), `--emb-model` (default `BAAI/bge-m3`, 1024-dim multilingual; the corpus descriptions are 100% mixed Chinese-English, **do not switch to an English-only model**) and `--rebuild-index` (mandatory after skills are added/removed/changed). Same-named parameters carry identical semantics in the API and the CLI; the API uses underscores (`top_k`) and the CLI hyphens (`--top-k`).
-
-Threshold calibration and recall regression are **maintenance actions, not something the Agent runs day to day**: `demo/router_demo.py` (107 gold entries; reports land in `demo/report/report_<ts>.json`; `--grid` runs an l1-topk × l2-topn grid search and writes the result table into DESIGN.md section 2.3). Current measured numbers for bge-m3: L1 survival-set recall 100%, L2 @5 94.4%, **L3 @5 95.3% / @20 100%** (a pure TF-IDF baseline reaches only 84.1% @5).
-
-## Routing path B: static routing table (when the CLI is unavailable, execute in order)
-
-1. **Locate the category**: use the "Routing table" below to match a row by service type / vulnerability class / technique keyword / CVE;
-2. **Pick a primary**: among that row's 3-5 slugs, choose the 1-3 best fits by their frontmatter `when-to-use`;
-3. **slug → path**: the static table gives slugs but not paths, so resolve them with Glob (one call can take multiple patterns): `{2}/**/<slug>/SKILL.md`, then open with Read. Library skills are **not** registered as Claude Code skills - **do not load them with the Skill tool**; Read the file and follow it yourself;
-4. **Expand if that is not enough**: for categories marked `[sub-cats → ref]` (many skills in that category), open `reference.md` (next to this SKILL.md, in the registered skill directory - it is **not** under `{2}`) and narrow down by sub-tag; for the rest use the Grep tool (`path` set to `{2}`, `-i` on) to search targeted keywords - do not read through the whole library;
-5. **Report**: list the slugs actually loaded at the end of the final report (consistent with the evaluation workflow).
-
-Note: the {1} category names and their trigger words below stay Chinese on purpose - they are data derived from the Chinese `INDEX.md` (the classification authority) and they are the Chinese matching surface of routing path B.
-
-## Selection rules (common to A and B)
-
-- **Methodology over tooling**: prefer methodology skills (they teach you the exploitation chain); tool-wrapper skills (a manual for one tool) fill in when the methodology lacks concrete commands;
-- **Load only one skill per topic**: same-topic entries are already deduplicated inside the routing table (see `MERGES.md`, next to this SKILL.md; human adjudication complete, 13 merged / 7 not merged). If the CLI or grep still returns several similar slugs, pick the one whose frontmatter `when-to-use` best fits the current service/version;
-- **Version-sensitive tasks** (Java deserialization gadgets, kernel exploits, etc.): a methodology skill can only give you the approach; gadget adaptation is exploit engineering - build it yourself from the skill's guidance plus the target version, and do not keep retrying the library's stale gadgets.
-
-## Routing table ({1} categories, 5 primaries each, one line per category)
-
-'''.format(n_total, len(cats), LIB))
-
+# ---------- 主表 SKILL.md: 拼接刷新 C01-C50 数据行(静态正文手工维护, 见文件头注释) ----------
+rows_txt = []
 total_primary = 0
 for cat, items in cats.items():
     primary, _meth, _tools = pick_primary(items)
@@ -353,21 +208,25 @@ for cat, items in cats.items():
     slug_list = ', '.join('`{0}`'.format(p['Skill名称']) for p in primary)
     ref = ' [sub-cats → ref]' if len(items) > SUBTAG_MIN_CAT else ''
     more = '' if len(items) > SUBTAG_MIN_CAT else ' ; {0} more, grep to expand'.format(len(items) - len(primary))
-    w('- **{0}** ({1}){2} triggers: {3} ; {4} → {5}{6}\n'.format(cat, len(items), ref, trig, ', '.join(en_kw[:3]), slug_list, more))
+    rows_txt.append('- **{0}** ({1}){2} triggers: {3} ; {4} → {5}{6}\n'.format(cat, len(items), ref, trig, ', '.join(en_kw[:3]), slug_list, more))
 
-w('''
-## Appendix
+path = os.path.join(ROUTER_DIR, 'SKILL.md')
+text = io.open(path, encoding='utf-8').read()
+head_m = re.search(r'^## Routing table \(.*$', text, re.M)
+c51_m = re.search(r'^- \*\*C51 .*$', text, re.M)
+if not head_m or not c51_m:
+    raise SystemExit('!! %s 缺少 "## Routing table" 头或 "- **C51 " 行标记 —— '
+                     'SKILL.md 静态正文为手工维护, 本脚本只拼接刷新数据行, 不生成残缺文档' % path)
+# 表头行本身含类别总数(C01-C50 + C51 审计层), 属数据派生, 一并刷新
+head_line = ('## Routing table ({0} categories, 5 primaries each for C01-C{1:02d}, '
+             'C{2:02d} is the protocol-audit layer, one line per category)').format(
+             len(cats) + 1, len(cats), len(cats) + 1)
+new_text = text[:head_m.start()] + head_line + '\n\n' + ''.join(rows_txt) + text[c51_m.start():]
+if str(n_total) not in text:
+    print('!! 静态正文中的语料总数与本次扫描 %d 不一致, 请人工核对 frontmatter / Purpose 里的数字' % n_total)
+io.open(path, 'w', encoding='utf-8', newline='\n').write(new_text)
 
-- Total primaries: {0} ({1} on disk; sub-categories in `reference.md` next to this SKILL.md, the rest by grep on demand and never loaded proactively)
-- Maintenance: after adding/removing skills re-run `python attack-skill-router/gen_router.py` (it scans the repo + INDEX.md directly, no CSV needed; it overwrites this file and reference.md). **Warning: re-running the current script rewrites the primary picks of about 39/50 rows (drift against the committed table, because the INDEX.md/repo snapshot and the script's sorting logic are out of version sync). After re-running you must review every row with `git diff` before committing - blind commits are forbidden.** Within a category the ranking follows "methodology-repo priority + tool-name alphabetical order"; see the script for the FORCE_PRIMARY list. This document is now English, so the generator's template must stay English too - otherwise a re-run silently reverts it to Chinese
-- Routing CLI maintenance: after skills are added/removed/changed you must also rebuild the `_index/` vector index with `{2}/scripts/search_skills --rebuild-index`, and re-calibrate L1 top-k by running `{2}/demo/router_demo.py` (gates: Recall@20 ≥ 95%, Recall@5 ≥ 85% after L3; see DESIGN.md section 7)
-- Claude Code integration: run `bash {2}/scripts/install_skill.sh` - it probes for a usable interpreter and writes `.python-path`, **symlinks** `SKILL.md` (plus `reference.md`/`MERGES.md` where writable) into `~/.claude/skills/attack-skill-router/`, and finally self-tests the CLI once from `/tmp`. Symlink rather than copy = the repo is the single source of truth, edits take effect immediately and no copy can drift; every companion file referenced in this document is written as an absolute path, so **only SKILL.md must live in the skill directory** - the other symlinks being blocked by a sandbox does not affect usage. No reinstall is needed after editing this file
-- Routing service: `bash {2}/scripts/router_server.sh start` starts the resident HTTP service (~7-12s to ready, because it also prewarms the L3 cross-encoder; then ~1.4s per query, or ~0.1s with `rerank=0`). The service is not started at boot, so after a machine restart you must start it manually again; the Agent-side step 0 brings it up once automatically when `/health` cannot be reached. After changing the ranking logic in `search_skills.py` you must `restart` - the resident process does not hot-reload. The pidfile and logs live in `{2}/.run/`, gitignored like `.python-path` (machine-specific). **The service has unauthenticated access** and binds `0.0.0.0` by default, so it suits only a trusted isolated subnet; see section A "Service supervision" for how to narrow it
-- Companion files: `{2}/attack-skill-router/reference.md` (the expansion layer generated by this script), `{2}/attack-skill-router/MERGES.md` (merge adjudication record for overlapping clusters, human adjudication complete with 13 merged / 7 not merged, not generated by this script), `{2}/scripts/router_server.py` (HTTP service implementation, standard library only), `{2}/scripts/router_server.sh` (process supervision: start/stop/status/logs/curl), `{2}/scripts/search_skills` (local CLI entry point, extension-less bash wrapper, doubles as the degradation path), `{2}/scripts/search_skills.py` (retrieval implementation; its `Router` class is shared by the CLI and the HTTP service so the ranking cannot diverge), `{2}/DESIGN.md` (three-stage funnel design and evaluation data)
-'''.format(total_primary, n_total, LIB))
-out.close()
-
-# ---------- 展开层 reference.md: 每类全量 primary + 二级路由 ----------
+# ---------- 展开层 reference.md: 每类全量 primary + 二级路由(全量生成, 无手工内容) ----------
 ref = io.open(os.path.join(ROUTER_DIR, 'reference.md'), 'w', encoding='utf-8', newline='\n')
 wr = ref.write
 wr('''# attack-skill-router — 完整路由表（{0} 类 · 每类全量 primary + 二级路由）
@@ -388,4 +247,4 @@ for cat, items in cats.items():
     else:
         wr('- 更多 {0} 个: `grep -ril -e {1} {2} --include=SKILL.md`\n'.format(len(items) - len(primary), ' -e '.join(en_kw[:2]), LIB))
 ref.close()
-print('router written, primary =', total_primary)
+print('router written (spliced), primary =', total_primary)

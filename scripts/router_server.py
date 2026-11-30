@@ -81,6 +81,7 @@ LIMITS = {
     'desc_chars': (0, 2000, 200),
     'l1_topk': (1, 5000, ss.L1_TOPK),
     'l2_topn': (1, 100, ss.L2_TOPN),
+    'top_cards': (0, 10, ss.TOP_CARDS),
 }
 
 
@@ -191,13 +192,19 @@ def parse_params(raw):
         raise BadRequest('format 只支持 json|text, 收到 %r' % fmt)
 
     # rerank 缺省走 DEFAULT_RERANK(True), 不能用 _bool 的 False 兜底 —— 那会把 Router.search
-    # 的默认值也一并覆盖掉, 变成"改签名却仍然不精排"。
+    # 的默认值也一并覆盖掉, 变成"改签名却仍然不精排"。expand/cards/bm25/l0 同理, 缺省各自走
+    # ss 里的 v3.0 缺省常量; 单次请求显式传 =0 可逐项关闭(消融/回滚用)。
     return {'query': query, 'format': fmt,
             'top_k': _int('top_k', one('top_k')),
             'desc_chars': _int('desc_chars', one('desc_chars')),
             'l1_topk': _int('l1_topk', one('l1_topk')),
             'l2_topn': _int('l2_topn', one('l2_topn')),
-            'rerank': _bool('rerank', one('rerank'), DEFAULT_RERANK)}
+            'top_cards': _int('top_cards', one('top_cards')),
+            'rerank': _bool('rerank', one('rerank'), DEFAULT_RERANK),
+            'expand': _bool('expand', one('expand'), ss.EXPAND_DEFAULT),
+            'cards': _bool('cards', one('cards'), ss.CARDS_DEFAULT),
+            'use_bm25': _bool('bm25', one('bm25'), ss.USE_BM25_DEFAULT),
+            'use_l0': _bool('l0', one('l0'), ss.USE_L0_DEFAULT)}
 
 
 # ---------------------------------------------------------------- 路径改写
@@ -330,14 +337,20 @@ class Handler(BaseHTTPRequestHandler):
                 'ready_ms': r.ready_ms, 'uptime_s': round(time.time() - self.t_boot, 1),
                 'reranker_loaded': r._reranker is not None,
                 'rerank_default': DEFAULT_RERANK,
+                'l0_registry': (len(r.registry['entities']) if r.registry else 0),
+                'cards_loaded': len(r.cards),
+                'cache_size': len(r._cache),
                 'lib_prefix': self.lib_prefix or '(宿主真实路径)',
                 'pid': os.getpid()}
         if usage:
             body['usage'] = {
-                'GET /search': 'query(必填) top_k desc_chars l1_topk l2_topn rerank format',
+                'GET /search': 'query(必填) top_k desc_chars l1_topk l2_topn rerank format '
+                               'expand cards top_cards bm25 l0',
                 'POST /search': '同上, 走 JSON 体',
                 'rerank': '默认 %s(L3 精排, 更准但 CPU 上约 1.4s); 传 rerank=0 退回 L1+L2 约 0.09s'
                           % DEFAULT_RERANK,
+                'expand': '默认开({CVE,服务,攻击阶段} 信号多路扩展 ≤3 子查询); expand=0 关闭',
+                'cards': '默认开(top-3 候选附 300 字可执行卡片: 适用/骨架/验证); cards=0 关闭',
                 'auth': '无 —— 能连到这个端口就能查询; 要收窄暴露面用 --host 指定绑定地址',
                 'example': 'curl -s -G --data-urlencode "query=Redis 未授权访问想拿 shell" '
                            '--data-urlencode top_k=5 http://127.0.0.1:%d/search'
@@ -387,6 +400,10 @@ def main():
                          '部署到容器里的扁平文件库)。传空串则返回宿主机真实路径'
                          % DEFAULT_LIB_PREFIX)
     ap.add_argument('--emb-model', default=ss.EMB_MODEL, help='L1 embedding 模型')
+    ap.add_argument('--restrict-lib', default=os.environ.get('ROUTER_RESTRICT_LIB', ''),
+                    help='把检索语料约束到该文件库目录(只检索其中真实存在 SKILL.md 的 slug), '
+                         '保证推荐域=可加载域; 缺省不约束(开发态用仓库全量语料)。'
+                         '也可用环境变量 ROUTER_RESTRICT_LIB 注入')
     ap.add_argument('--rebuild-index', action='store_true', help='强制重新编码全库 embedding')
     ap.add_argument('--lazy-reranker', action='store_true',
                     help='不在启动期加载 L3 cross-encoder(默认会加载)。省约 1.4s 启动时间与 '
@@ -402,7 +419,8 @@ def main():
         return 2
 
     try:
-        router = ss.Router(emb_model=args.emb_model, rebuild_index=args.rebuild_index)
+        router = ss.Router(emb_model=args.emb_model, rebuild_index=args.rebuild_index,
+                           restrict_lib=args.restrict_lib or None)
     except Exception as e:
         log('Router 初始化失败: %s: %s' % (type(e).__name__, e))
         httpd.server_close()
