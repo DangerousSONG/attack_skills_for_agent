@@ -24,12 +24,33 @@ bash scripts/router_server.sh logs 100
 bash scripts/router_server.sh stop
 ```
 
+
+### 保活机制启动
+```bash
+systemctl --user start skill-router-keepalive.service
+systemctl --user status skill-router-keepalive.service
+curl -sS http://127.0.0.1:8787/health
+```
+
+
+
+
+
+
 服务**无鉴权**，直接 curl 即可：
 ```bash
 curl -sS -G "http://127.0.0.1:8787/search" \
   --data-urlencode 'query=Redis 未授权访问想拿 shell' \
   --data-urlencode top_k=5 --data-urlencode desc_chars=120
 ```
+
+```bash
+curl -sS -G "http://10.22.16.51:8787/search" \
+  --data-urlencode 'query=Redis 未授权访问想拿 shell' \
+  --data-urlencode top_k=5 --data-urlencode desc_chars=120
+```
+
+
 
 容器内把 `ROUTER_API` 指向宿主的 docker 网桥网关（本机是 `172.16.0.1`，不是 docker 默认的
 `172.17.0.1`；容器内可读 `/proc/net/route` 里 `Destination` 为 `00000000` 那行的 `Gateway`）。

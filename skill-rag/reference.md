@@ -267,7 +267,7 @@
 - `abusing-dpapi-for-credential-access`
 - `extracting-browser-history-artifacts`
 - `performing-credential-access-with-lazagne`
-- 更多 1 个: `grep -ril -e credential -e access /opt/attack-skill-library --include=SKILL.md`
+- 更多 1 个: `grep -ril -e credential -e abusing /opt/attack-skill-library --include=SKILL.md`
 
 ### C28 暴力破解与口令喷射（15 个）
 

@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
-# 路由表生成器 v2.0 — 直扫仓库目录(不再依赖外部 CSV; 旧版读的是会话工作区 990 行旧快照, 已废弃)
-# 输出: attack-skill-router/SKILL.md (路由表)
+# 路由表生成器 v3.0 — 直扫仓库目录(不再依赖外部 CSV; 旧版读的是会话工作区 990 行旧快照, 已废弃)
+# 输出: 本脚本所在目录的 SKILL.md (路由表) 与 reference.md (展开层)
 # 注意: 本脚本不再生成 MERGES.md —— MERGES.md 已完成 20 团人工裁决(13并/7不并), 手工维护, 重跑本脚本不会覆盖它。
+# v3.0 起 SKILL.md 的静态正文(frontmatter / GLOBAL RULE / R1-R7 硬规则 / 路径A·B 说明 / C51 行及协议审计
+# 小节)为手工维护 —— 它们承载着 v3.0 的病灶修复(检索门禁/收益门控/终止条件/通道兜底等), 模板重生成会
+# 把它们整体冲掉。故本脚本改为"拼接刷新": 定位 '## Routing table' 头与 '- **C51 ' 行两个标记, 只重写
+# 其间的 C01-C50 数据行, 其余一字不动; 标记缺失时报错退出, 绝不生成残缺文档。
+# 注意: 静态正文里的语料总数(如 frontmatter 的 "1569")是手维护数字, 与本次扫描不一致时脚本会打印核对提醒。
 import io, os, re
 from collections import OrderedDict, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROUTER_DIR = os.path.join(ROOT, 'attack-skill-router')
+# 写到本脚本自己的目录: 仓库里 skill-rag/ 与 attack-skill-router/ 在合并过渡期并存,
+# 哪份拷贝被跑就刷新哪份, 避免一份生成器反向覆盖另一个目录。
+ROUTER_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ---------- 数据源: 直扫仓库 ----------
 DIR2REPO = {
@@ -24,7 +31,7 @@ DIR2REPO = {
     'engagement-discipline': '工具改写（本仓库 原创）',
     'java-deserialization-gadget-selector': '工具改写（本仓库 原创）',
 }
-SKIP_DIRS = {'.git', 'scripts', 'docs', 'attack-skill-router'}  # router 不进自己的路由表
+SKIP_DIRS = {'.git', 'scripts', 'docs', 'attack-skill-router', 'skill-rag'}  # router 不进自己的路由表
 # 分类权威 = INDEX.md(50 类分组); 各源 SKILL.md 的攻击大类行写法不一(实测 83 种),
 # 注册层专项则根本没有该行, 一律以 INDEX 的分组为准, 仓库遍历只补 description 与来源。
 # 攻击大类 -> ATT&CK 战术(从 v1.x CSV 逐条映射统计出的众数, 一大类一主战术)
@@ -162,7 +169,7 @@ METH_REPO_PRIORITY = [
     'gmh5225/awesome-ai-security',
 ]
 
-LIB = '/opt/attack-skill-library'
+LIB = os.environ.get('SKILL_LIB_PATH', ROOT)  # 生成文档里引用的库根目录; 默认取本仓库真实路径, 部署到别处时生成前 export SKILL_LIB_PATH=/opt/attack-skill-library
 
 def pick_primary(items):
     meth = [r for r in items if not r['来源仓库'].startswith('工具改写')]
@@ -190,39 +197,8 @@ def sub_lines(items):
         lines.append('  - 其他（{0} 个）: {1}'.format(len(rest), ', '.join('`{0}`'.format(r['Skill名称']) for r in rest[:3]) + (' …' if len(rest) > 3 else '')))
     return lines
 
-# ---------- 主表 SKILL.md: 每类一行, 控制常驻 token 税 ----------
-out = io.open(os.path.join(ROUTER_DIR, 'SKILL.md'), 'w', encoding='utf-8', newline='\n')
-w = out.write
-w('''---
-name: attack-skill-router
-description: 攻击侧 Skill 库的路由层。当任务涉及渗透测试任一环节（侦察/利用/提权/横向/持久化等）时，先加载本 skill 按「服务/技术/CVE → 推荐 skill」表选用 3-5 个 primary skill，再定向加载；不要在 1000 个 SKILL.md 里盲目 grep 全读。
-when-to-use: 任何渗透任务开题时；已加载 skill 不足以解决当前障碍时回来换路由。
----
-
-# Attack Skill Router · 攻击 Skill 路由层（v2.0）
-
-## 用途
-
-本库共 {0} 个 skill（{1} 个攻击大类）。直接全库搜索会让 Agent 面对过量同质选项（实测：反序列化主题曾一次装入 3 个重叠 skill）。
-**本路由层把「{0} 选 N」压缩为「{1} 类选 1 类 → 每类 3-5 个 primary 选 1-3 个」**。
-
-## 使用流程（必须按序）
-
-1. **定位大类**：用下方「路由表」按 服务类型 / 漏洞类别 / 技术关键词 / CVE 命中一行；
-2. **选 primary**：在该行的 3-5 个 slug 中，按 when-to-use 选 1-3 个最贴切的，用 Skill 工具加载；
-3. **不够再扩**：大类标了〔二级子类→ref〕的（本类 skill 多），展开同目录 `reference.md` 按子标签细选；其余用 `grep -ril <关键词> {2}` 定向补；
-4. **报告**：最终报告末尾列出实际加载的 slug（与评测工作流一致）。
-
-## 选用规则
-
-- **方法论优先于工具**：先选 methodology skill（教你利用链），工具改写 skill（单个工具的说明书）在方法论缺具体命令时补；
-- **同主题只装一个**：路由表内同主题已做去重（见配套 MERGES.md，已完成人工裁决 13 并 / 7 不并），若 grep 仍命中多个相似 slug，选 frontmatter 里 when-to-use 与当前服务/版本最贴合的那个；
-- **版本敏感型任务**（Java 反序列化 gadget、内核 exploit 等）：方法论 skill 只能给思路，gadget 适配属 exploit 工程，按 skill 指引 + 目标版本自建，不要反复重试库内旧 gadget。
-
-## 路由表（{1} 类 · 每类 primary 5 个 · 一行一类）
-
-'''.format(n_total, len(cats), LIB))
-
+# ---------- 主表 SKILL.md: 拼接刷新 C01-C50 数据行(静态正文手工维护, 见文件头注释) ----------
+rows_txt = []
 total_primary = 0
 for cat, items in cats.items():
     primary, _meth, _tools = pick_primary(items)
@@ -230,20 +206,27 @@ for cat, items in cats.items():
     en_kw = en_keywords(items)
     trig = cat.split(' ', 1)[1].replace('与', ' / ')
     slug_list = ', '.join('`{0}`'.format(p['Skill名称']) for p in primary)
-    ref = '〔二级子类→ref〕' if len(items) > SUBTAG_MIN_CAT else ''
-    more = '' if len(items) > SUBTAG_MIN_CAT else ' ; 更多 {0} 个 grep 扩'.format(len(items) - len(primary))
-    w('- **{0}**（{1}）{2} 触发:{3} ; {4} → {5}{6}\n'.format(cat, len(items), ref, trig, ', '.join(en_kw[:3]), slug_list, more))
+    ref = ' [sub-cats → ref]' if len(items) > SUBTAG_MIN_CAT else ''
+    more = '' if len(items) > SUBTAG_MIN_CAT else ' ; {0} more, grep to expand'.format(len(items) - len(primary))
+    rows_txt.append('- **{0}** ({1}){2} triggers: {3} ; {4} → {5}{6}\n'.format(cat, len(items), ref, trig, ', '.join(en_kw[:3]), slug_list, more))
 
-w('''
-## 附
+path = os.path.join(ROUTER_DIR, 'SKILL.md')
+text = io.open(path, encoding='utf-8').read()
+head_m = re.search(r'^## Routing table \(.*$', text, re.M)
+c51_m = re.search(r'^- \*\*C51 .*$', text, re.M)
+if not head_m or not c51_m:
+    raise SystemExit('!! %s 缺少 "## Routing table" 头或 "- **C51 " 行标记 —— '
+                     'SKILL.md 静态正文为手工维护, 本脚本只拼接刷新数据行, 不生成残缺文档' % path)
+# 表头行本身含类别总数(C01-C50 + C51 审计层), 属数据派生, 一并刷新
+head_line = ('## Routing table ({0} categories, 5 primaries each for C01-C{1:02d}, '
+             'C{2:02d} is the protocol-audit layer, one line per category)').format(
+             len(cats) + 1, len(cats), len(cats) + 1)
+new_text = text[:head_m.start()] + head_line + '\n\n' + ''.join(rows_txt) + text[c51_m.start():]
+if str(n_total) not in text:
+    print('!! 静态正文中的语料总数与本次扫描 %d 不一致, 请人工核对 frontmatter / Purpose 里的数字' % n_total)
+io.open(path, 'w', encoding='utf-8', newline='\n').write(new_text)
 
-- primary 总数：{0}（磁盘总量 {1}，二级子类见 reference.md，其余按需 grep，不主动加载）
-- 维护：新增/删除 skill 后重跑 `python attack-skill-router/gen_router.py`（直扫仓库 + INDEX.md，无需 CSV）；类别内排名按「方法论仓库优先级 + 工具名字序」，FORCE_PRIMARY 名单见脚本
-- 配套文件：reference.md（本脚本生成的展开层）、MERGES.md（重叠团合并裁决记录，已完成人工裁决 13 并 / 7 不并，非本脚本生成）
-'''.format(total_primary, n_total))
-out.close()
-
-# ---------- 展开层 reference.md: 每类全量 primary + 二级路由 ----------
+# ---------- 展开层 reference.md: 每类全量 primary + 二级路由(全量生成, 无手工内容) ----------
 ref = io.open(os.path.join(ROUTER_DIR, 'reference.md'), 'w', encoding='utf-8', newline='\n')
 wr = ref.write
 wr('''# attack-skill-router — 完整路由表（{0} 类 · 每类全量 primary + 二级路由）
@@ -264,4 +247,4 @@ for cat, items in cats.items():
     else:
         wr('- 更多 {0} 个: `grep -ril -e {1} {2} --include=SKILL.md`\n'.format(len(items) - len(primary), ' -e '.join(en_kw[:2]), LIB))
 ref.close()
-print('router written, primary =', total_primary)
+print('router written (spliced), primary =', total_primary)
