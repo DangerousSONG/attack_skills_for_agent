@@ -13,6 +13,9 @@ PORT=8787
 # 正常的(服务不做存在性校验)。消费方必须先跑 deploy.py --library-dir 这个前缀, 否则 Agent
 # Read 不到 path, 下一步就会误拿 slug 去调 Skill 工具(库 skill 未注册, 只会 Unknown skill)。
 LIB_PREFIX=/opt/attack-skill-library
+# 检索语料约束目录(推荐域=可加载域): 只检索该文件库里真实存在的 slug, 防止返回 Agent 侧
+# Read 不到的 path。默认取挂载给 rag 臂的宿主机库快照; 设空串则退回仓库全量语料(开发态)
+RESTRICT_LIB="${ROUTER_RESTRICT_LIB-/home/panjiahao/safe-range/attack-skill-library}"
 
 # 单实例锁：防止 cron/手动重复拉起
 exec 9>"$LOCK"
@@ -35,8 +38,10 @@ while true; do
     mv -f "$LOG" "$LOG.1"
   fi
   echo "[keepalive] $(date '+%F %T') launching router_server.py" >>"$LOG"
+  EXTRA_ARGS=()
+  [ -n "$RESTRICT_LIB" ] && EXTRA_ARGS=(--restrict-lib "$RESTRICT_LIB")
   "$PY" "$DIR/router_server.py" --host 0.0.0.0 --port "$PORT" \
-    --lib-prefix "$LIB_PREFIX" >>"$LOG" 2>&1 &
+    --lib-prefix "$LIB_PREFIX" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} >>"$LOG" 2>&1 &
   CHILD=$!
   echo "$CHILD" >"$PIDFILE"
   wait "$CHILD"

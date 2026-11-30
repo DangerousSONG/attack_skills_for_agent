@@ -22,6 +22,10 @@
 #                返回体里 candidates[].path 的前缀(默认 /opt/attack-skill-library, 即 deploy.py
 #                部署到容器里的扁平文件库)。服务在宿主跑而 Agent 在容器里, 返回宿主真实路径
 #                容器 Read 不到。设成空串(ROUTER_LIB_PREFIX= 而非 unset)则不改写
+#   ROUTER_RESTRICT_LIB
+#                把检索语料约束到该文件库目录(只检索其中真实存在 SKILL.md 的 slug),
+#                保证推荐域=可加载域(默认 /home/panjiahao/safe-range/attack-skill-library,
+#                即挂载给 rag 臂的库快照)。设成空串则退回仓库全量语料(开发态)
 #   SKILL_PYTHON 指定解释器(透传给 scripts/search_skills --print-python)
 #
 # 退出码: 0=成功 / 2=用法错误 / 3=环境未就绪(缺解释器或模型权重) / 4=启动失败 / 5=停止失败
@@ -38,6 +42,7 @@ PORT="${ROUTER_PORT:-8787}"
 HOST="${ROUTER_HOST:-0.0.0.0}"
 # 用 ${VAR-default} 而非 ${VAR:-default}: 显式设成空串是"关闭改写"的有效取值, 不能被当成未设
 LIB_PREFIX="${ROUTER_LIB_PREFIX-/opt/attack-skill-library}"
+RESTRICT_LIB="${ROUTER_RESTRICT_LIB-/home/panjiahao/safe-range/attack-skill-library}"
 HEALTH="http://127.0.0.1:$PORT/health"
 
 die()  { printf '[router_server] %s\n' "$*" >&2; exit "${2:-2}"; }
@@ -81,6 +86,14 @@ cmd_start() {
   local py; py="$(resolve_py)"
   mkdir -p "$RUN_DIR"
   info "启动中: $py $SERVER --host $HOST --port $PORT --lib-prefix '$LIB_PREFIX'"
+  local -a extra_args=()
+  if [ -n "$RESTRICT_LIB" ]; then
+    [ -d "$RESTRICT_LIB" ] || die "ROUTER_RESTRICT_LIB 目录不存在: $RESTRICT_LIB" 3
+    info "语料约束: 只检索 $RESTRICT_LIB 内真实存在的 slug(推荐域=可加载域)"
+    extra_args+=(--restrict-lib "$RESTRICT_LIB")
+  else
+    info "注意: ROUTER_RESTRICT_LIB 为空 → 用仓库全量语料(可能出现库里 Read 不到的 slug)"
+  fi
   case "$HOST" in
     0.0.0.0|::|"")
       info "警告: 绑所有网卡且服务无鉴权 —— 同网段任何人都能无凭据查到全库 skill 清单。"
@@ -90,7 +103,8 @@ cmd_start() {
   [ -n "$LIB_PREFIX" ] || info "注意: ROUTER_LIB_PREFIX 为空 → 不改写 path, 返回宿主机真实路径"
   info "日志: $LOGFILE"
   # nohup + 重定向: 脱离当前终端; 日志追加而非覆盖, 便于回看上一次崩溃原因
-  nohup "$py" "$SERVER" --host "$HOST" --port "$PORT" --lib-prefix "$LIB_PREFIX" >>"$LOGFILE" 2>&1 &
+  nohup "$py" "$SERVER" --host "$HOST" --port "$PORT" --lib-prefix "$LIB_PREFIX" \
+        ${extra_args[@]+"${extra_args[@]}"} >>"$LOGFILE" 2>&1 &
   local pid=$!
   printf '%s\n' "$pid" > "$PIDFILE"
 

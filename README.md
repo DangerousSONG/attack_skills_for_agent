@@ -1,8 +1,12 @@
-# Attack Skills for Agent · 攻击侧 Skills 集（996 个 · 1k 达成）
+# Attack Skills for Agent · 攻击侧 Skills 集（1569 个 · INDEX 口径）
 
 > 面向渗透测试 Agent 的即插即用 SKILL.md 能力库：每个 skill = frontmatter + 方法论 + 命令速查 + 攻击场景 Playbook，Agent 按需加载、照抄执行。
 > 逐条明细（名称/来源/License/简介/链接）见 [INDEX.md](INDEX.md)。维护流程（新增/修改 skill 的三步级联 + 门禁）见 [CONTRIBUTING](CONTRIBUTING.md)。
 > ⚠️ 仅限授权安全测试使用（authorized security testing only）。
+
+## 项目简介
+
+本仓库是一套面向渗透测试 Agent 的**攻击侧 Skill 能力库**：把散落在各处的渗透知识整理成 Agent 能直接执行的 SKILL.md（frontmatter 检索信号 + 方法论 + 命令速查 + 攻击场景 Playbook）。**skill 从哪来**——10 个上游开源仓库（Anthropic-Cybersecurity-Skills / hack-skills / Claude-Red-pentest-set 等，共 435 个）按统一口径收录，加上 561 个「一个真实工具一个 playbook」的工具改写自研，以及 573 个经筛选分类的外部收录（extra-skill），合计 1569 个，License 全部可二创（Apache-2.0 / MIT / CC BY 4.0）。**怎么分类**——按攻击大类分 50 类（C01–C50，ATT&CK 骨架，如 C09 Web 漏洞利用、C30 AD 域渗透），仓库目录按来源组织，路由表按任务场景映射到具体 skill slug。**怎么用**——`scripts/deploy.py` 一键「两层部署」：3 个注册 skill 常驻 Agent 索引（<2K tokens/step），993 个文件库 skill 经路由表命中后由 Agent Read 按需加载，避免全量注册导致的上下文爆炸；检索质量用 107 条中文渗透任务查询的 Recall@5/@20 持续量化（当前 82.2% / 100.0%）。三套检索方案（static 路由表 / funnel 三层漏斗 / rag 语义检索）在 main 分支由 `scripts/route.py` 统一入口按参数调度，底层 skill 底座完全一致。
 
 ## 核心价值
 
@@ -22,6 +26,8 @@
 | `pentest-ai-agents/` | 上游 0xSteph（MIT）：角色型 skill（recon/planner/opsec…） | 38 |
 | `offensive-claude/` | 上游 hypnguyen1209（MIT）：纪律类（scope/engagement/finding） | 29 |
 | `Claude-OSINT/` `ctf-skills/` `awesome-web3-security/` `yak-skills/` `awesome-ai-security/` | 上游 OSINT/CTF/Web3/Yakit/LLM 安全 | 26 |
+| `extra-skill/` | 外部收录（同事批量导入 1216 后经筛选）：保留 573 个，已按 50 攻击大类标注 `- 攻击大类:Cxx` 并入 INDEX | 573 |
+| `quarantine/` | 隔离区：从高重复/纯防御/无线硬件/spam 等口径隔离的 643 个，不进部署/检索/索引（见区内 README） | 643 |
 | `attack-skill-router/` | 注册层：压缩路由主表（15KB）+ reference.md 展开层 + MERGES 合并裁决 + 生成脚本 | 1 |
 | `engagement-discipline/` | 注册层：纪律元技能（scope 边界/授权约束） | 1 |
 | `java-deserialization-gadget-selector/` | 注册层：Java 反序列化 gadget 决策表 | 1 |
@@ -48,6 +54,7 @@
 
 ```bash
 python scripts/deploy.py [--dry-run] [--clean] [--skills-dir 注册层目录] [--library-dir 文件库目录]
+python scripts/deploy.py --exclude-dirs extra-skill   # 回退原 996 底座(对照实验用; 默认全量 1569)
 ```
 
 - 默认注册层 `/root/.claude/skills/`、文件库 `/opt/attack-skill-library/`（环境变量 `SKILL_LIBRARY` 可覆盖）
@@ -59,7 +66,11 @@ python scripts/deploy.py [--dry-run] [--clean] [--skills-dir 注册层目录] [-
 
 - 评测集：107 条中文渗透任务查询，每条人工标注金标 slug（如「SQL 注入验证并拖库」→ `exploiting-sql-injection-with-sqlmap` 等 3 个标准答案），50 个攻击大类全覆盖
 - 方法：TF-IDF（词 1-2 gram + 字 3-5 gram）对 `name×3 + description + zh-signals` 排序；Recall@N = 金标至少 1 个进前 N 的查询占比
-- 当前：**Recall@5 82.2% / Recall@20 100.0%**（v2.2 英文化后口径）；边界：只测"找不找得到"，不测"用得好不好"
+- 当前（2026-11-16 双底座口径，金标已补 extra-skill 适配项）：
+  - 原 996 底座（`SKILL_EXCLUDE_DIRS=extra-skill`）：**Recall@5 84.1% / Recall@20 100.0%**
+  - 全量 1569 底座（默认）：**Recall@5 77.6% / Recall@20 97.2%**
+  - 历史 v2.2 口径（纯 996 + 旧金标）：82.2% / 100.0%；R@20 未达 100 的 3 条（API 限流绕过/安卓静态分析/慢速 DoS）为库内容真实缺口
+- 边界：只测"找不找得到"，不测"用得好不好"
 
 ```bash
 python scripts/eval_recall.py   # 约 1-2 分钟，输出 BEFORE(HEAD) vs AFTER(工作区)

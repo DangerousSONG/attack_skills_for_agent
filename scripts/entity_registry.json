@@ -1,0 +1,4158 @@
+{
+ "version": "v1",
+ "generated_from": "skill corpus internal mining + curated hall-of-fame (eval isolated)",
+ "counts": {
+  "cve": 123,
+  "cve_references": 161,
+  "tool_alias": 0,
+  "curated": 43,
+  "curated_vuln": 3,
+  "curated_product": 1,
+  "categories": 29
+ },
+ "entities": [
+  {
+   "type": "cve",
+   "value": "CVE-2012-2122",
+   "aliases": [],
+   "skills": [
+    "mysql-pentesting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2014-4210",
+   "aliases": [],
+   "skills": [
+    "ssrf-server-side-request-forgery"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2014-6271",
+   "aliases": [],
+   "skills": [
+    "sipshock-sip-shock"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-0792",
+   "aliases": [],
+   "skills": [
+    "getsploit-exploit-search"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-1544",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decompression-accounting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-6581",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decompression-accounting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-11317",
+   "aliases": [],
+   "skills": [
+    "hunt-aspnet"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-11357",
+   "aliases": [],
+   "skills": [
+    "hunt-aspnet"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-12615",
+   "aliases": [],
+   "skills": [
+    "upload-insecure-files"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-12629",
+   "aliases": [],
+   "skills": [
+    "xxe-xml-external-entity"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-12794",
+   "aliases": [],
+   "skills": [
+    "xss-cross-site-scripting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-15715",
+   "aliases": [],
+   "skills": [
+    "upload-insecure-files"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-5638",
+   "aliases": [],
+   "skills": [
+    "ssti-server-side-template-injection"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-12678",
+   "aliases": [],
+   "skills": [
+    "portainer-tactics"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-14645",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-index-address-space"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-2894",
+   "aliases": [],
+   "skills": [
+    "upload-insecure-files"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-7600",
+   "aliases": [],
+   "skills": [
+    "drupwn-drupal-exploit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-11581",
+   "aliases": [],
+   "skills": [
+    "jira-scan-cve",
+    "ssti-server-side-template-injection"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-18935",
+   "aliases": [],
+   "skills": [
+    "hunt-aspnet"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-5736",
+   "aliases": [],
+   "skills": [
+    "escaping-containers-to-host"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-9511",
+   "aliases": [],
+   "skills": [
+    "rfc9113-flow-control-window-stall"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-9512",
+   "aliases": [],
+   "skills": [
+    "rfc9113-ping-empty-frame-flood"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-9513",
+   "aliases": [],
+   "skills": [
+    "rfc9113-priority-tree-abuse"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-9516",
+   "aliases": [],
+   "skills": [
+    "rfc9113-ping-empty-frame-flood"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-9518",
+   "aliases": [],
+   "skills": [
+    "rfc9113-ping-empty-frame-flood"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-0932",
+   "aliases": [],
+   "skills": [
+    "richsploit-richdesk"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-11080",
+   "aliases": [],
+   "skills": [
+    "rfc9113-settings-frame-flood"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-1472",
+   "aliases": [],
+   "skills": [
+    "ad-domain-attack",
+    "exploiting-zerologon-vulnerability-cve-2020-1472",
+    "scansploit-exploit-scan"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-17049",
+   "aliases": [],
+   "skills": [
+    "kerberos-advanced-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-17518",
+   "aliases": [],
+   "skills": [
+    "upload-insecure-files"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-27950",
+   "aliases": [],
+   "skills": [
+    "ios-exploiting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-8555",
+   "aliases": [],
+   "skills": [
+    "ssrf-server-side-request-forgery"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-8562",
+   "aliases": [],
+   "skills": [
+    "ssrf-server-side-request-forgery"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-9490",
+   "aliases": [],
+   "skills": [
+    "rfc9113-server-push-lifecycle"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21295",
+   "aliases": [],
+   "skills": [
+    "rfc9113-content-length-data-mismatch"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21972",
+   "aliases": [],
+   "skills": [
+    "vmware-vcenter-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21985",
+   "aliases": [],
+   "skills": [
+    "vmware-vcenter-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-26084",
+   "aliases": [],
+   "skills": [
+    "ssti-server-side-template-injection"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-26855",
+   "aliases": [],
+   "skills": [
+    "exchange-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-30807",
+   "aliases": [],
+   "skills": [
+    "ios-exploiting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-3129",
+   "aliases": [],
+   "skills": [
+    "hunt-laravel"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-3156",
+   "aliases": [],
+   "skills": [
+    "offensive-linux-privesc"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-34473",
+   "aliases": [],
+   "skills": [
+    "exchange-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-41773",
+   "aliases": [],
+   "skills": [
+    "exploitdb-search"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-42237",
+   "aliases": [],
+   "skills": [
+    "hunt-aspnet"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-42278",
+   "aliases": [],
+   "skills": [
+    "exploiting-nopac-cve-2021-42278-42287",
+    "kerberos-advanced-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-42287",
+   "aliases": [],
+   "skills": [
+    "exploiting-nopac-cve-2021-42278-42287",
+    "kerberos-advanced-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-44228",
+   "aliases": [],
+   "skills": [
+    "jndi-injection",
+    "log4j-scan-cve",
+    "logmepwn-log4j-mass",
+    "rext-exploit-db"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22947",
+   "aliases": [],
+   "skills": [
+    "ssti-server-side-template-injection"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22954",
+   "aliases": [],
+   "skills": [
+    "vmware-vcenter-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-26923",
+   "aliases": [],
+   "skills": [
+    "adcs-certipy-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-29165",
+   "aliases": [],
+   "skills": [
+    "argocd-tactics"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-37042",
+   "aliases": [],
+   "skills": [
+    "zimbra-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-41040",
+   "aliases": [],
+   "skills": [
+    "exchange-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-20887",
+   "aliases": [],
+   "skills": [
+    "vmware-vcenter-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-22482",
+   "aliases": [],
+   "skills": [
+    "argocd-tactics",
+    "hunt-auth-bypass"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-22515",
+   "aliases": [],
+   "skills": [
+    "pompem-exploit-finder"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-27350",
+   "aliases": [],
+   "skills": [
+    "exploitdb-search"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-30631",
+   "aliases": [],
+   "skills": [
+    "rfc9113-server-push-lifecycle"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-34048",
+   "aliases": [],
+   "skills": [
+    "vmware-vcenter-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-44487",
+   "aliases": [],
+   "skills": [
+    "hunt-grpc",
+    "rfc9000-stream-reset-cancel",
+    "rfc9113-rapid-reset-concurrency"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-45802",
+   "aliases": [],
+   "skills": [
+    "rfc9113-stream-state-machine"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-49295",
+   "aliases": [],
+   "skills": [
+    "rfc9000-flow-control-accounting",
+    "rfc9000-path-validation-amplification"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-49753",
+   "aliases": [],
+   "skills": [
+    "wp-plugin-cve-hunt"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-6851",
+   "aliases": [],
+   "skills": [
+    "wp-plugin-cve-hunt"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-6853",
+   "aliases": [],
+   "skills": [
+    "wp-plugin-cve-hunt"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-1086",
+   "aliases": [],
+   "skills": [
+    "privesc-linux"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-1782",
+   "aliases": [],
+   "skills": [
+    "wp-plugin-cve-hunt"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21626",
+   "aliases": [],
+   "skills": [
+    "escaping-containers-to-host",
+    "hunt-k8s"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21762",
+   "aliases": [],
+   "skills": [
+    "getsploit-exploit-search"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-22189",
+   "aliases": [],
+   "skills": [
+    "rfc9000-connection-id-retirement",
+    "rfc9000-flow-control-accounting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-23897",
+   "aliases": [],
+   "skills": [
+    "hunt-cicd"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-24549",
+   "aliases": [],
+   "skills": [
+    "rfc9113-continuation-header-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-2534",
+   "aliases": [],
+   "skills": [
+    "wp-plugin-cve-hunt"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-27316",
+   "aliases": [],
+   "skills": [
+    "rfc9113-continuation-header-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-29296",
+   "aliases": [],
+   "skills": [
+    "portainer-tactics"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-30255",
+   "aliases": [],
+   "skills": [
+    "rfc9113-continuation-header-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-31079",
+   "aliases": [],
+   "skills": [
+    "rfc9000-close-draining-state"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-31989",
+   "aliases": [],
+   "skills": [
+    "argocd-tactics"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-34351",
+   "aliases": [],
+   "skills": [
+    "hunt-nextjs"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-37085",
+   "aliases": [],
+   "skills": [
+    "vmware-vcenter-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-40638",
+   "aliases": [],
+   "skills": [
+    "argocd-tactics"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-45396",
+   "aliases": [],
+   "skills": [
+    "rfc9000-close-draining-state",
+    "rfc9368-version-negotiation-validation"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-6115",
+   "aliases": [],
+   "skills": [
+    "wp-plugin-cve-hunt"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-1097",
+   "aliases": [],
+   "skills": [
+    "k8s-ingress-nightmare"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-1098",
+   "aliases": [],
+   "skills": [
+    "k8s-ingress-nightmare"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-13945",
+   "aliases": [],
+   "skills": [
+    "rfc9114-qpack-decoded-size-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-1974",
+   "aliases": [],
+   "skills": [
+    "k8s-ingress-nightmare"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24514",
+   "aliases": [],
+   "skills": [
+    "k8s-ingress-nightmare"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24983",
+   "aliases": [],
+   "skills": [
+    "windows-boundaries"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-25291",
+   "aliases": [],
+   "skills": [
+    "hunt-auth-bypass"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-29927",
+   "aliases": [],
+   "skills": [
+    "nextjs-security"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-32462",
+   "aliases": [],
+   "skills": [
+    "privesc-linux"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-33073",
+   "aliases": [],
+   "skills": [
+    "active-directory-attack",
+    "network-attack"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-41242",
+   "aliases": [],
+   "skills": [
+    "path-traversal-lfi"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-47949",
+   "aliases": [],
+   "skills": [
+    "hunt-auth-bypass"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-4820",
+   "aliases": [],
+   "skills": [
+    "rfc9000-ack-range-validation"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-4821",
+   "aliases": [],
+   "skills": [
+    "rfc9000-ack-range-validation"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-5115",
+   "aliases": [],
+   "skills": [
+    "rfc9113-flow-control-window-stall",
+    "rfc9113-stream-state-machine"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53020",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decompression-accounting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53770",
+   "aliases": [],
+   "skills": [
+    "hunt-aspnet",
+    "hunt-sharepoint"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-54136",
+   "aliases": [],
+   "skills": [
+    "ai-security"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-54939",
+   "aliases": [],
+   "skills": [
+    "rfc9000-transport-parameter-validation"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-57733",
+   "aliases": [],
+   "skills": [
+    "crlf-injection"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-59530",
+   "aliases": [],
+   "skills": [
+    "rfc9000-handshake-done-timing"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-64702",
+   "aliases": [],
+   "skills": [
+    "rfc9114-qpack-decoded-size-limit",
+    "rfc9204-qpack-dynamic-table-capacity",
+    "rfc9297-capsule-content-length"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-10725",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decompression-accounting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-12523",
+   "aliases": [],
+   "skills": [
+    "rfc9114-qpack-decoded-size-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-12611",
+   "aliases": [],
+   "skills": [
+    "rfc9113-goaway-drain-lifecycle"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-21933",
+   "aliases": [],
+   "skills": [
+    "crlf-injection"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-33555",
+   "aliases": [],
+   "skills": [
+    "rfc9114-content-length-data-mismatch"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-35191",
+   "aliases": [],
+   "skills": [
+    "rfc9000-migration-congestion-window"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-40898",
+   "aliases": [],
+   "skills": [
+    "rfc9114-qpack-decoded-size-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-47774",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decompression-accounting"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-49975",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decompression-accounting",
+    "rfc9113-flow-control-window-stall"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-50009",
+   "aliases": [],
+   "skills": [
+    "rfc9000-stateless-reset-token"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-56848",
+   "aliases": [],
+   "skills": [
+    "rfc9113-stream-state-machine"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-58055",
+   "aliases": [],
+   "skills": [
+    "rfc9113-content-length-data-mismatch"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-59248",
+   "aliases": [],
+   "skills": [
+    "rfc7541-hpack-decode-limit"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-69203",
+   "aliases": [],
+   "skills": [
+    "rfc9113-server-push-lifecycle"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-73548",
+   "aliases": [],
+   "skills": [
+    "rfc9113-h2c-upgrade-pseudoheader"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-88008",
+   "aliases": [],
+   "skills": [
+    "rfc9113-h2c-upgrade-pseudoheader"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-88011",
+   "aliases": [],
+   "skills": [
+    "rfc9113-h2c-upgrade-pseudoheader"
+   ],
+   "provenance": "regex:SKILL.md",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2008-4250",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2010-3962",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2013-0156",
+   "aliases": [],
+   "skills": [
+    "sharp-edges"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2013-2251",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2014-0160",
+   "aliases": [
+    "心脏出血",
+    "心脏滴血"
+   ],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-tls-attacks"
+   ],
+   "provenance": "regex:references+curated",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2014-6271",
+   "aliases": [],
+   "skills": [
+    "cmdi-command-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2015-2291",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2015-4852",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2015-7501",
+   "aliases": [],
+   "skills": [
+    "exploiting-insecure-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-1897",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-1898",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-3714",
+   "aliases": [],
+   "skills": [
+    "cmdi-command-injection",
+    "offensive-rce",
+    "upload-insecure-files"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-5195",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape",
+    "offensive-linux-privesc",
+    "offensive-race-condition",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2016-6662",
+   "aliases": [],
+   "skills": [
+    "scanning-network-with-nmap-advanced"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-5638",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-5754",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-7525",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-9791",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-9805",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-0114",
+   "aliases": [],
+   "skills": [
+    "performing-jwt-none-algorithm-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-1000861",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-1002200",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-11776",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-16152",
+   "aliases": [],
+   "skills": [
+    "sharp-edges"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-16487",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2018-8033",
+   "aliases": [],
+   "skills": [
+    "offensive-parameter-pollution"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-0193",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-0232",
+   "aliases": [],
+   "skills": [
+    "conducting-network-penetration-test"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-0708",
+   "aliases": [],
+   "skills": [
+    "shodan-reconnaissance"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-10744",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-15548",
+   "aliases": [],
+   "skills": [
+    "sharp-edges"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-16411",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-18845",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-18935",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-2054",
+   "aliases": [],
+   "skills": [
+    "linux-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-2725",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-5736",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "container-escape-techniques",
+    "offensive-container-escape",
+    "offensive-race-condition",
+    "offensive-toctou"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2019-6340",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-0796",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-11724",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-15257",
+   "aliases": [],
+   "skills": [
+    "container-escape-techniques",
+    "offensive-container-escape"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-1938",
+   "aliases": [],
+   "skills": [
+    "offensive-rce",
+    "path-traversal-lfi",
+    "unauthorized-access-common-services"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-36188",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-8203",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-9385",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2020-9484",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21551",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-21978",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-22204",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-24105",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-26084",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-30892",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-3129",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-31728",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-34527",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations",
+    "offensive-windows-privesc"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-3493",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-4034",
+   "aliases": [],
+   "skills": [
+    "offensive-linux-privesc"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-40444",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-41091",
+   "aliases": [],
+   "skills": [
+    "offensive-race-condition"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-41773",
+   "aliases": [],
+   "skills": [
+    "offensive-parameter-pollution",
+    "offensive-request-smuggling",
+    "performing-external-network-penetration-test",
+    "scanning-network-with-nmap-advanced"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-42013",
+   "aliases": [],
+   "skills": [
+    "performing-external-network-penetration-test"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2021-44228",
+   "aliases": [
+    "log4j 漏洞"
+   ],
+   "skills": [
+    "offensive-rce",
+    "performing-external-network-penetration-test",
+    "shodan-reconnaissance"
+   ],
+   "provenance": "regex:references+curated",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0185",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "pwn-chain"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0492",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "container-escape-techniques"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0778",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0811",
+   "aliases": [],
+   "skills": [
+    "container-breakout"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-0847",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape",
+    "offensive-linux-privesc",
+    "offensive-rce",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-21824",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-21894",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22583",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22947",
+   "aliases": [],
+   "skills": [
+    "expression-language-injection",
+    "recon-and-methodology"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-22965",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack",
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-24521",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-2588",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-26134",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-31146",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-31629",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-32250",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-34718",
+   "aliases": [],
+   "skills": [
+    "offensive-bug-identification",
+    "offensive-crash-analysis",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-37969",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-4037",
+   "aliases": [],
+   "skills": [
+    "race-condition"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-44268",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2022-46689",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-0386",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-21716",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-21768",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes",
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-2255",
+   "aliases": [],
+   "skills": [
+    "offensive-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-22578",
+   "aliases": [],
+   "skills": [
+    "offensive-sqli"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-23376",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-2640",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-28252",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32233",
+   "aliases": [],
+   "skills": [
+    "offensive-container-escape"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32315",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32369",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-32629",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-34362",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-35086",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-36802",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-38545",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-38831",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-4155",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-44487",
+   "aliases": [],
+   "skills": [
+    "http2-specific-attacks",
+    "offensive-fast-checking",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-45853",
+   "aliases": [],
+   "skills": [
+    "offensive-request-smuggling"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-46604",
+   "aliases": [],
+   "skills": [
+    "offensive-deserialization"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-4863",
+   "aliases": [],
+   "skills": [
+    "offensive-basic-exploitation",
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-50969",
+   "aliases": [],
+   "skills": [
+    "offensive-waf-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2023-6690",
+   "aliases": [],
+   "skills": [
+    "offensive-race-condition"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-0012",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-1086",
+   "aliases": [],
+   "skills": [
+    "offensive-crash-analysis"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-1709",
+   "aliases": [],
+   "skills": [
+    "building-vulnerability-scanning-workflow"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21338",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes",
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21626",
+   "aliases": [],
+   "skills": [
+    "container-breakout",
+    "offensive-container-escape",
+    "offensive-toctou"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-21762",
+   "aliases": [],
+   "skills": [
+    "building-vulnerability-scanning-workflow"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-22195",
+   "aliases": [],
+   "skills": [
+    "offensive-ssti"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-23653",
+   "aliases": [],
+   "skills": [
+    "container-breakout"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-26218",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-27130",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-27316",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-28752",
+   "aliases": [],
+   "skills": [
+    "offensive-ssrf"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-2883",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-29510",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-2961",
+   "aliases": [],
+   "skills": [
+    "cmdi-command-injection",
+    "path-traversal-lfi"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-30088",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-3400",
+   "aliases": [],
+   "skills": [
+    "building-vulnerability-scanning-workflow"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-34102",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-34517",
+   "aliases": [],
+   "skills": [
+    "offensive-sqli"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-36401",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-38063",
+   "aliases": [],
+   "skills": [
+    "offensive-crash-analysis",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-38217",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-39338",
+   "aliases": [],
+   "skills": [
+    "offensive-ssrf"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-44243",
+   "aliases": [],
+   "skills": [
+    "macos-security-bypass"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-46507",
+   "aliases": [],
+   "skills": [
+    "offensive-ssti"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-47606",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course",
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-47614",
+   "aliases": [],
+   "skills": [
+    "offensive-graphql"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-48514",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-49019",
+   "aliases": [],
+   "skills": [
+    "exploiting-adcs-with-certipy"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-49076",
+   "aliases": [],
+   "skills": [
+    "offensive-edr-evasion"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-49138",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-53150",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-53677",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-53900",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-54150",
+   "aliases": [],
+   "skills": [
+    "exploiting-jwt-algorithm-confusion-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-57169",
+   "aliases": [],
+   "skills": [
+    "offensive-file-upload"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-6768",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-7971",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2024-9474",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-11001",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24071",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24983",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-24993",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-29824",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-mitigations"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-31133",
+   "aliases": [],
+   "skills": [
+    "escaping-containers-to-host"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-37778",
+   "aliases": [],
+   "skills": [
+    "offensive-fuzzing-course"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-41242",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-47827",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-52915",
+   "aliases": [],
+   "skills": [
+    "offensive-windows-boundaries"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53136",
+   "aliases": [],
+   "skills": [
+    "offensive-vuln-classes"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53770",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-53771",
+   "aliases": [],
+   "skills": [
+    "hunt-rce"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2025-57733",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2026-21933",
+   "aliases": [],
+   "skills": [
+    "ghost-bits-cast-attack"
+   ],
+   "provenance": "regex:references",
+   "confidence": 0.9
+  },
+  {
+   "type": "tool",
+   "value": "exploiting-sql-injection-with-sqlmap",
+   "aliases": [
+    "sqlmap"
+   ],
+   "skills": [
+    "exploiting-sql-injection-with-sqlmap"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "scanning-network-with-nmap-advanced",
+   "aliases": [
+    "nmap"
+   ],
+   "skills": [
+    "scanning-network-with-nmap-advanced"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "masscan-internet",
+   "aliases": [
+    "masscan"
+   ],
+   "skills": [
+    "masscan-internet"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "mimikatz-credentials",
+   "aliases": [
+    "mimikatz"
+   ],
+   "skills": [
+    "mimikatz-credentials"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "exploiting-active-directory-with-bloodhound",
+   "aliases": [
+    "bloodhound"
+   ],
+   "skills": [
+    "exploiting-active-directory-with-bloodhound"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "moving-laterally-with-netexec",
+   "aliases": [
+    "netexec"
+   ],
+   "skills": [
+    "moving-laterally-with-netexec"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "crackmapexec-smb",
+   "aliases": [
+    "cme",
+    "crackmapexec"
+   ],
+   "skills": [
+    "crackmapexec-smb"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "impacket-protocol-exec",
+   "aliases": [
+    "impacket",
+    "psexec",
+    "smbexec",
+    "wmiexec"
+   ],
+   "skills": [
+    "impacket-protocol-exec"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "responder-ntlm-poison",
+   "aliases": [
+    "responder"
+   ],
+   "skills": [
+    "responder-ntlm-poison"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "kerbrute-kerberos-enum",
+   "aliases": [
+    "kerbrute"
+   ],
+   "skills": [
+    "kerbrute-kerberos-enum"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "performing-hash-cracking-with-hashcat",
+   "aliases": [
+    "hashcat"
+   ],
+   "skills": [
+    "performing-hash-cracking-with-hashcat"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "john-hash-crack",
+   "aliases": [
+    "john the ripper",
+    "johntheripper"
+   ],
+   "skills": [
+    "john-hash-crack"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "hydra-service-brute",
+   "aliases": [
+    "hydra"
+   ],
+   "skills": [
+    "hydra-service-brute"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "intercepting-mobile-traffic-with-burpsuite",
+   "aliases": [
+    "burp",
+    "burp suite",
+    "burpsuite"
+   ],
+   "skills": [
+    "intercepting-mobile-traffic-with-burpsuite"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "exploiting-vulnerabilities-with-metasploit-framework",
+   "aliases": [
+    "metasploit",
+    "msfconsole",
+    "msfvenom"
+   ],
+   "skills": [
+    "exploiting-vulnerabilities-with-metasploit-framework"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "performing-web-application-scanning-with-nikto",
+   "aliases": [
+    "nikto"
+   ],
+   "skills": [
+    "performing-web-application-scanning-with-nikto"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "gobuster-dir-dns",
+   "aliases": [
+    "gobuster"
+   ],
+   "skills": [
+    "gobuster-dir-dns"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "ffuf-web-fuzz",
+   "aliases": [
+    "ffuf"
+   ],
+   "skills": [
+    "ffuf-web-fuzz"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "feroxbuster-content-discovery",
+   "aliases": [
+    "feroxbuster"
+   ],
+   "skills": [
+    "feroxbuster-content-discovery"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "nuclei-template-scan",
+   "aliases": [
+    "nuclei"
+   ],
+   "skills": [
+    "nuclei-template-scan"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "chisel-tunnel",
+   "aliases": [
+    "chisel"
+   ],
+   "skills": [
+    "chisel-tunnel"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "frp-tunnel",
+   "aliases": [
+    "frp"
+   ],
+   "skills": [
+    "frp-tunnel"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "rubeus-kerberos",
+   "aliases": [
+    "rubeus"
+   ],
+   "skills": [
+    "rubeus-kerberos"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "weevely-webshell",
+   "aliases": [
+    "weevely"
+   ],
+   "skills": [
+    "weevely-webshell"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "wpscan-wp-audit",
+   "aliases": [
+    "wpscan"
+   ],
+   "skills": [
+    "wpscan-wp-audit"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "fscan-intranet",
+   "aliases": [
+    "fscan"
+   ],
+   "skills": [
+    "fscan-intranet"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "naabu-portscan",
+   "aliases": [
+    "naabu"
+   ],
+   "skills": [
+    "naabu-portscan"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "rustscan-speed",
+   "aliases": [
+    "rustscan"
+   ],
+   "skills": [
+    "rustscan-speed"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "exploiting-adcs-with-certipy",
+   "aliases": [
+    "certipy"
+   ],
+   "skills": [
+    "exploiting-adcs-with-certipy"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "performing-phishing-simulation-with-gophish",
+   "aliases": [
+    "gophish"
+   ],
+   "skills": [
+    "performing-phishing-simulation-with-gophish"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "operating-sliver-c2",
+   "aliases": [
+    "sliver"
+   ],
+   "skills": [
+    "operating-sliver-c2"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "operating-havoc-c2",
+   "aliases": [
+    "havoc"
+   ],
+   "skills": [
+    "operating-havoc-c2"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "enum4linux-ng",
+   "aliases": [
+    "enum4linux"
+   ],
+   "skills": [
+    "enum4linux-ng"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "dirsearch-dir-bruteforce",
+   "aliases": [
+    "dirsearch"
+   ],
+   "skills": [
+    "dirsearch-dir-bruteforce"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "performing-subdomain-enumeration-with-subfinder",
+   "aliases": [
+    "subfinder"
+   ],
+   "skills": [
+    "performing-subdomain-enumeration-with-subfinder"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "amass-attack-surface",
+   "aliases": [
+    "amass"
+   ],
+   "skills": [
+    "amass-attack-surface"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "xsstrike-xss",
+   "aliases": [
+    "xsstrike"
+   ],
+   "skills": [
+    "xsstrike-xss"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "commix-command-injection",
+   "aliases": [
+    "commix"
+   ],
+   "skills": [
+    "commix-command-injection"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "ldeep-ldap-query",
+   "aliases": [
+    "ldeep"
+   ],
+   "skills": [
+    "ldeep-ldap-query"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "windapsearch-ldap-ad",
+   "aliases": [
+    "windapsearch"
+   ],
+   "skills": [
+    "windapsearch-ldap-ad"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "adpeas-quickwin",
+   "aliases": [
+    "adpeas"
+   ],
+   "skills": [
+    "adpeas-quickwin"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "bloodyad-ad-privesc",
+   "aliases": [
+    "bloodyad"
+   ],
+   "skills": [
+    "bloodyad-ad-privesc"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "cewl-wordlist",
+   "aliases": [
+    "cewl"
+   ],
+   "skills": [
+    "cewl-wordlist"
+   ],
+   "cat": "",
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "cve",
+   "value": "CVE-2017-0144",
+   "aliases": [
+    "ms17-010",
+    "ms17010",
+    "永恒之蓝",
+    "永恒蓝"
+   ],
+   "skills": [
+    "exploiting-ms17-010-eternalblue-vulnerability"
+   ],
+   "provenance": "curated:manual",
+   "confidence": 1.0
+  },
+  {
+   "type": "tool",
+   "value": "KODExplorer",
+   "aliases": [
+    "kod",
+    "kod explorer",
+    "kodexplorer"
+   ],
+   "skills": [
+    "upload-insecure-files",
+    "fuxploider-upload",
+    "htshells-htaccess",
+    "offensive-rce"
+   ],
+   "provenance": "curated:product",
+   "confidence": 1.0
+  }
+ ],
+ "category_routes": {
+  "C02": [
+   "azure-keyvault",
+   "cookie-attacks",
+   "hunt-tls-network",
+   "iac-security-scan-skills",
+   "origin-ip-discovery",
+   "phishing-sim",
+   "ssl-tls-management"
+  ],
+  "C03": [
+   "qcc-company",
+   "target-profiling"
+  ],
+  "C05": [
+   "aws-cost-operations",
+   "aws-ec2",
+   "aws-iam",
+   "aws-rds",
+   "aws-security-audit",
+   "aws-vpc",
+   "azure-keyvault-keys-rust",
+   "azure-keyvault-keys-ts",
+   "azure-security-keyvault-keys-dotnet",
+   "azure-security-keyvault-keys-java",
+   "azure-security-lab-terraform",
+   "bugs-are-annoying",
+   "cloud-audit",
+   "cloud-iam-deep",
+   "code-review-sensei",
+   "competition-stego-media",
+   "gcp-cloud-sql",
+   "gcp-secret-manager",
+   "hunt-cloud-misconfig",
+   "hybrid-cloud-networking",
+   "infra-security",
+   "ip-security-analyzer-cloudflare-worker"
+  ],
+  "C06": [
+   "analyze-cve",
+   "vuln-research",
+   "web-security-scanner-pro"
+  ],
+  "C07": [
+   "security-arsenal"
+  ],
+  "C09": [
+   "401-403-bypass",
+   "acidrain-security-script-hub",
+   "acidrain-security-testing",
+   "acidrain-security-testing-scripts",
+   "acidrain-security-testing-toolkit",
+   "acidrain-xss-security-testing",
+   "aliyun-pentesting",
+   "api-audit",
+   "apt-emulation",
+   "argocd-tactics",
+   "astro-security",
+   "auth-bypass",
+   "authz-bypass",
+   "authz-security",
+   "aws-iam-privesc",
+   "aws-penetration-testing",
+   "bb-methodology",
+   "bola-idor",
+   "broken-authentication",
+   "browser-xterm-interaction",
+   "business-logic-attack",
+   "business-logic-flaws",
+   "cache-poisoning-smuggling",
+   "cicd-bot-command-injection",
+   "cicd-pipeline-attack",
+   "cloud-k8s",
+   "cloud-metadata",
+   "cmd-injection",
+   "cms-detection",
+   "competition-agent-cloud",
+   "competition-file-parser-chain",
+   "competition-graphql-rpc-drift",
+   "competition-prompt-injection",
+   "competition-runtime-routing",
+   "competition-ssrf-metadata-pivot",
+   "competition-template-render-path",
+   "competition-websocket-runtime",
+   "cookie-analysis",
+   "cors-auditor",
+   "cors-credential-wordpress",
+   "cross-domain-attack-chain",
+   "crypto-audit",
+   "cspt",
+   "dalfox-xss",
+   "database-tactics",
+   "default-credentials",
+   "dom-xss",
+   "droid-recon",
+   "economist-attack",
+   "ethical-hacking-methodology",
+   "file-path-traversal",
+   "flask-werkzeug-attack",
+   "ftp-pentesting",
+   "gcp-workspace-pivot",
+   "github-actions-cache-poisoning",
+   "github-actions-script-injection",
+   "graphql-architect",
+   "graphql-idor-via-introspection-leak",
+   "graphql-raider",
+   "http-smuggling-advanced",
+   "http2-header-impersonation",
+   "huawei-pentesting",
+   "hunt-broken-function-level-auth",
+   "hunt-business-logic",
+   "hunt-cache-poison",
+   "hunt-cors",
+   "hunt-csrf",
+   "hunt-django",
+   "hunt-dom",
+   "hunt-fastapi",
+   "hunt-file-upload",
+   "hunt-fintech-graphql",
+   "hunt-graphql",
+   "hunt-grpc",
+   "hunt-http-smuggling",
+   "hunt-idor",
+   "hunt-k8s",
+   "hunt-laravel",
+   "hunt-lfi",
+   "hunt-mass-assignment",
+   "hunt-misc",
+   "hunt-nestjs",
+   "hunt-nextjs",
+   "hunt-nodejs",
+   "hunt-nosqli",
+   "hunt-oauth",
+   "hunt-open-redirect",
+   "hunt-prototype-pollution",
+   "hunt-race-condition",
+   "hunt-schema-enumeration",
+   "hunt-session",
+   "hunt-springboot",
+   "hunt-sqli",
+   "hunt-ssrf",
+   "hunt-ssti",
+   "hunt-websocket",
+   "hunt-wordpress",
+   "hunt-write-gap",
+   "hunt-xss",
+   "hunt-xxe",
+   "imap-pentesting",
+   "information-disclosure-methodology",
+   "java-audit-pipeline",
+   "java-auth-audit",
+   "java-auth-config-audit",
+   "java-deserialization-methodology",
+   "java-file-audit",
+   "java-file-read-audit",
+   "java-framework-audit",
+   "java-frontend-audit",
+   "java-injection-audit",
+   "java-route-mapper",
+   "java-route-tracer",
+   "java-serialization-audit",
+   "java-sql-audit",
+   "java-xxe-audit",
+   "jellyfin-security-plugin",
+   "js-analyzer",
+   "jwt-inspector",
+   "laravel-security-audit",
+   "ldap-injection",
+   "mcp-security",
+   "memcache-pentesting",
+   "mid-engagement-ir-detection",
+   "middleware-tactics",
+   "mongodb-attack",
+   "msf-oneshot",
+   "mssql-pentesting",
+   "mysql-pentesting",
+   "oa-system-attack",
+   "odoo-security-rules",
+   "owasp-audit",
+   "password-spray-methodology",
+   "pentest-expert",
+   "pentest-toolkit-pro-html",
+   "pentest-tools",
+   "persist-maintain",
+   "php-audit-pipeline",
+   "php-auth-audit",
+   "php-auth-config-audit",
+   "php-bypass",
+   "php-cmd-audit",
+   "php-config-audit",
+   "php-crypto-audit",
+   "php-csrf-audit",
+   "php-deser-audit",
+   "php-expr-audit",
+   "php-file-audit",
+   "php-file-write-audit",
+   "php-filesystem-audit",
+   "php-framework-audit",
+   "php-frontend-audit",
+   "php-injection-audit",
+   "php-laravel-audit",
+   "php-ldap-audit",
+   "php-logic-audit",
+   "php-nosql-audit",
+   "php-route-mapper",
+   "php-route-tracer",
+   "php-serialization-audit",
+   "php-session-cookie-audit",
+   "php-sql-audit",
+   "php-ssrf-audit",
+   "php-symfony-audit",
+   "php-thinkphp-audit",
+   "php-tpl-audit",
+   "php-wordpress-audit",
+   "php-xss-audit",
+   "php-xxe-audit",
+   "php-yii-audit",
+   "phpinfo-to-rce",
+   "pop-pentesting",
+   "portainer-tactics",
+   "postgresql-pentesting",
+   "python-web-debug",
+   "red-team-assessment",
+   "red-team-engagement",
+   "redirect-forge",
+   "redis-pentesting",
+   "s3-minio-content-type-xss",
+   "sast-lite",
+   "sector-recon-methodology",
+   "servicemesh-tactics",
+   "session-fixation",
+   "smtp-pentesting",
+   "sqlmap-database-pentesting",
+   "supabase-pentest-skills",
+   "supply-chain-attack",
+   "supply-chain-audit",
+   "symfony-security",
+   "tool-delivery",
+   "top-web-vulnerabilities",
+   "unauth-api-flow-hijack",
+   "vnc-pentesting",
+   "web-fingerprinting",
+   "websecurityacademy-solutions",
+   "webshell-deploy",
+   "websocket-attack",
+   "wordpress-cors-xmlrpc-rce-chain",
+   "wordpress-full-compromise",
+   "wordpress-penetration-testing",
+   "wordpress-plugin-development",
+   "wordpress-plugin-hunt",
+   "wp-guard",
+   "wp-mass-recon",
+   "wp-plugin-automation",
+   "wp-plugin-cve-hunt",
+   "wp-plugin-rest-auth-bypass",
+   "wstg-web-pentest",
+   "xmlrpc-exploitation",
+   "xss-html-injection",
+   "xss-reflected",
+   "xss-stored"
+  ],
+  "C10": [
+   "api-noauth-hunt",
+   "apk-redteam-pipeline",
+   "aws-secrets-rotation",
+   "azure-security-keyvault-secrets-java",
+   "binary-ninja-reverse",
+   "code-audit",
+   "competition-k8s-control-plane",
+   "competition-web-runtime",
+   "concourse-tactics",
+   "container-k8s-security",
+   "crypto-secrets",
+   "dast-workflow",
+   "edgesecurityaccess-wireguard-vpn",
+   "elasticsearch-attack",
+   "firebase",
+   "firebase-apk-scanner",
+   "firebase-supabase-attack",
+   "gau-urlfetch",
+   "github-secret-hunting",
+   "goplus-security-token-scanner",
+   "harbor-tactics",
+   "hardcoded-credential-hunt",
+   "hunt-firebase",
+   "hunt-metrics-exposure",
+   "hunt-mfa-bypass",
+   "hunt-sharepoint",
+   "hunt-source-leak",
+   "hunt-supabase",
+   "js-api-extract",
+   "js-secrets-extraction",
+   "kafka-attack",
+   "katana-crawl",
+   "port-service-discovery",
+   "rabbitmq-tactics",
+   "recon-playbook",
+   "redis-attack",
+   "serverless-attack",
+   "sharp-edges"
+  ],
+  "C12": [
+   "ci-cd-security",
+   "cicd-automation-workflow-automate",
+   "competition-container-runtime",
+   "competition-queue-worker-drift",
+   "competition-supply-chain",
+   "dependency-audit",
+   "dependency-check",
+   "hunt-cicd",
+   "self-hosted-runner-poisoning",
+   "supply-chain-risk-auditor",
+   "supply-chain-security",
+   "terraform-tactics",
+   "zk-proof-verification-pipeline"
+  ],
+  "C13": [
+   "auth-implementation-patterns",
+   "burp-suite-testing",
+   "codebase",
+   "graph-evolution",
+   "hunt-rce",
+   "security-webshells"
+  ],
+  "C14": [
+   "cdk-escape",
+   "container-audit",
+   "docker-privesc",
+   "dockerfile-scan",
+   "k8s-sidecar-attack",
+   "linkerd-patterns"
+  ],
+  "C15": [
+   "webshell-management"
+  ],
+  "C16": [
+   "privilege-escalation-methods"
+  ],
+  "C19": [
+   "security-payloads"
+  ],
+  "C27": [
+   "cloud-iam-audit",
+   "competition-cloud-metadata-path",
+   "competition-linux-credential-pivot",
+   "githacker-git-leak",
+   "security-usernames",
+   "sonarqube-tactics",
+   "source-leak-hunt",
+   "ssh-penetration-testing"
+  ],
+  "C28": [
+   "cred-spray",
+   "credential-audit",
+   "spray-dir-brute",
+   "zombie-brute"
+  ],
+  "C30": [
+   "active-directory-attacks",
+   "ad-acl-abuse",
+   "ad-assessment",
+   "ad-attacks",
+   "ad-delegation-attack",
+   "ad-domain-attack",
+   "ad-persistence",
+   "ad-trust-attack",
+   "adcs-certipy-attack",
+   "adinfo-enum",
+   "azure-ad-attack",
+   "azure-hybrid-lateral",
+   "bloodhound-enum",
+   "cloud-identity-federation",
+   "code-maturity-assessor",
+   "competition-ad-certificate-abuse",
+   "competition-dpapi-credential-chain",
+   "competition-kerberos-delegation",
+   "competition-lsass-ticket-material",
+   "competition-windows-pivot",
+   "exchange-attack",
+   "exchange-owa-attack",
+   "hunt-auth-bypass",
+   "hunt-ldap",
+   "hunt-ntlm-info",
+   "hunt-saml",
+   "iam-audit",
+   "identity-federation",
+   "kerberoast-attack",
+   "kerberos-advanced-attack",
+   "log-triage",
+   "m365-entra-attack",
+   "microsoft-security-skills-plugin",
+   "ntlm-relay-attack",
+   "nxc-cme",
+   "oauth-sso-attack",
+   "okta-attack",
+   "saml-sso-attack",
+   "sccm-mecm-attack",
+   "windows-ad",
+   "winrm-pentesting",
+   "xxe-phantom"
+  ],
+  "C31": [
+   "database-lateral-pivot",
+   "impacket-toolkit",
+   "iox-proxy",
+   "multi-layer-network",
+   "postgresql-attack",
+   "sqlserver-attack"
+  ],
+  "C32": [
+   "burpsuite-project-parser",
+   "competition-relay-coercion-chain"
+  ],
+  "C35": [
+   "advanced-redteam-ops",
+   "c2-beacon-analysis",
+   "c2-evasion-methodology",
+   "c2-hygiene",
+   "cobalt-strike",
+   "competition-malware-config",
+   "competition-pcap-protocol",
+   "evasion-research",
+   "mythic-c2"
+  ],
+  "C41": [
+   "wireshark-analysis"
+  ],
+  "C42": [
+   "asn-infrastructure-mapping",
+   "bb-local-toolkit",
+   "competition-custom-protocol-replay",
+   "cross-wave-delta-analysis",
+   "dast-scanning",
+   "fingerprintx-probe",
+   "gitlab-public-recon",
+   "gogo-scan",
+   "httpx-probe",
+   "hunt-dispatch",
+   "hunt-subdomain",
+   "k8s-network-recon",
+   "k8spider",
+   "linux-pentester-command-reference",
+   "linux-pentester-commands",
+   "linux-pentester-notes",
+   "linux-pentester-practical-commands",
+   "mapcidr-cidr",
+   "nerva-scan",
+   "network-101",
+   "pentest-commands",
+   "pentest-playbook",
+   "pentest-recon",
+   "pentest-skills-framework",
+   "port-mass-scan",
+   "recon",
+   "recon-sector",
+   "reverse-engineer-anything",
+   "sast-configuration",
+   "sast-scanning",
+   "security-scanning-security-dependencies",
+   "security-scanning-security-sast",
+   "smtp-penetration-testing",
+   "staging-subdomain-hunt",
+   "stealth-browser-launch",
+   "tls-fingerprint-impersonation",
+   "vulnerability-scanner",
+   "vulnhunter-security-scanner"
+  ],
+  "C43": [
+   "android-security",
+   "attack-tree-construction",
+   "binary-diff",
+   "ccupp-password-profiler",
+   "enterprise-vpn-attack",
+   "ios-redteam-pipeline",
+   "jamboree-android-security-sandbox",
+   "jamboree-android-security-testing",
+   "mdm-device-management"
+  ],
+  "C44": [
+   "audit-evidence",
+   "audit-prep-assistant",
+   "aws-s3",
+   "azure-keyvault-py",
+   "competition-browser-persistence",
+   "differential-review",
+   "esaa-security-audit",
+   "five-axis-code-review",
+   "hunt-llm-ai",
+   "hunt-mcp-security",
+   "hunt-rag-vector",
+   "network-assess",
+   "pentester-mcp-security-tools",
+   "pentester-opencode",
+   "pr-github-ops",
+   "shodan-reconnaissance",
+   "solidping",
+   "subdomain-deep",
+   "symfony-security-auditor",
+   "vector-forge"
+  ],
+  "C45": [
+   "audit-skills",
+   "competition-bundle-sourcemap-recovery",
+   "edr-bypass-re",
+   "evasion-technique-integrate",
+   "sandbox-evasion-implement",
+   "shellcode-loader-generate"
+  ],
+  "C46": [
+   "address-sanitizer",
+   "aflpp",
+   "algorand-vulnerability-scanner",
+   "android-studio-pentest-environment",
+   "androidstudio-app-pentest-environment",
+   "anthropic-cybersecurity-skills",
+   "apk-reverse",
+   "atheris",
+   "cargo-fuzz",
+   "cloudflare-security-audit",
+   "cloudflare-security-audit-skill",
+   "competition-android-hooking",
+   "competition-ios-runtime",
+   "competition-jwt-claim-confusion",
+   "competition-kernel-container-escape",
+   "competition-oauth-oidc-chain",
+   "cors-chain-automation",
+   "coverage-analysis",
+   "django-access-review",
+   "dnsx-resolve",
+   "fuzzing-dictionary",
+   "fuzzing-obstacles",
+   "ghidra-reverse",
+   "google-dorks-catalog",
+   "hunt-aspnet",
+   "hunt-deserialization",
+   "hunt-shadow-api",
+   "ida-reverse",
+   "ios-exploiting",
+   "java-file-upload-audit",
+   "k8s-ingress-nightmare",
+   "keylogger-architecture",
+   "ksubdomain-brute",
+   "libafl",
+   "libfuzzer",
+   "llm-app-security",
+   "nextjs-security",
+   "oauth-security",
+   "openai-codex-security",
+   "ops-proxyns",
+   "ossfuzz",
+   "php-codeigniter-audit",
+   "php-file-read-audit",
+   "php-file-upload-audit",
+   "property-based-testing",
+   "purple-ops",
+   "pwn-chain",
+   "pwn-request",
+   "recon-sector-expansion",
+   "request-cves",
+   "reverse-engineer",
+   "ruzzy",
+   "secret-scanner",
+   "security-audit",
+   "security-patterns",
+   "solana-vulnerability-scanner",
+   "spring-security",
+   "ssl-tls-audit",
+   "supply-chain-attack-recon",
+   "trailmark",
+   "trailmark-review-gate",
+   "trailmark-variant-neighborhood",
+   "triage-validation",
+   "vhost-enumeration",
+   "vmware-vcenter-attack",
+   "voip-pentesting",
+   "vuln-diagnose",
+   "web2-recon",
+   "wycheproof",
+   "zimbra-attack"
+  ],
+  "C47": [
+   "docs-generator",
+   "dsl-vm-reverse",
+   "radare2"
+  ],
+  "C48": [
+   "azure-cosmos-db-py",
+   "azure-sql",
+   "cairo-vulnerability-scanner",
+   "cosmos-vulnerability-scanner",
+   "darkmoon-pentest",
+   "firewall-config",
+   "foundry-security-spec",
+   "pentest-lyan-web-security-testing",
+   "solidity-security",
+   "soroban-contract-audit",
+   "substrate-vulnerability-scanner",
+   "threat-intelligence",
+   "ton-vulnerability-scanner"
+  ],
+  "C49": [
+   "competition-zip-archive",
+   "constant-time-analysis",
+   "constant-time-testing",
+   "crypto-web-attack",
+   "hunt-information-disclosure",
+   "hunt-jwt-crypto"
+  ],
+  "C50": [
+   "awesome-pentest-tools-catalog",
+   "claude-pentest-framework",
+   "competition-mailbox-abuse",
+   "cross-attack-chains",
+   "deadangle",
+   "drm-pentesting-toolkit",
+   "evidence-hygiene",
+   "fp-check",
+   "hacker",
+   "judge-pentest",
+   "logic-lens",
+   "oscp-pentestcheatsheet-terminal",
+   "pentesting-checklist-guide",
+   "pentesting-checklist-interactive",
+   "pentesting-checklist-platform",
+   "pentesting-checklist-security-assessment",
+   "pentesting-checklist-usage",
+   "red-team-tactics",
+   "redteam-mindset",
+   "security-passwords",
+   "verification-loop",
+   "wxmini-security-audit"
+  ]
+ }
+}
