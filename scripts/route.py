@@ -27,7 +27,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BACKENDS = ('static', 'funnel', 'rag')
+BACKENDS = ('static', 'funnel', 'rag', 'hybrid')
 
 
 # ---------------------------------------------------------------- static ----
@@ -92,7 +92,7 @@ def main():
     ap = argparse.ArgumentParser(description='攻击 skill 库统一路由入口')
     ap.add_argument('query', help='任务描述（一句话）')
     ap.add_argument('--backend', required=True, choices=BACKENDS,
-                    help='路由方案: static=静态表 / funnel=三层漏斗 / rag=语义检索')
+                    help='路由方案: static=静态表 / funnel=三层漏斗 / rag=语义检索 / hybrid=三路融合')
     ap.add_argument('--top', type=int, default=5, help='static/funnel: 返回条数 (默认 5)')
     ap.add_argument('--exclude-dirs', default='',
                     help='逗号分隔的顶层目录不进底座, 如 "extra-skill" 即回退原996底座(默认全量1569; static后端不受影响)')
@@ -106,13 +106,14 @@ def main():
         sys.stdout.write('\n')
         return 0
 
-    target = {'funnel': 'skill_route.py', 'rag': 'search_skills.py'}[a.backend]
-    script = os.path.join(ROOT, 'scripts', target)
+    target = {'funnel': 'scripts/skill_route.py', 'rag': 'scripts/search_skills.py',
+              'hybrid': 'skill-hybrid/route.py'}[a.backend]
+    script = os.path.join(ROOT, target)
     if not os.path.exists(script):
         sys.stderr.write('[route] 缺少后端脚本 %s\n' % script)
         return 2
 
-    if a.backend == 'funnel':
+    if a.backend in ('funnel', 'hybrid'):
         cmd = [sys.executable, script, a.query, '--top', str(a.top)]
     else:
         # rag 原生参数 --top-k；--top 换算后透传

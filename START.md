@@ -76,3 +76,23 @@ curl -sS -G http://127.0.0.1:8787/search \
   --data-urlencode 'query=Redis 未授权访问想拿 shell' \
   --data-urlencode top_k=5 --data-urlencode rerank=0
 ```
+
+
+
+
+# skill-hybrid 服务
+
+## 启动
+```bash
+bash skill-hybrid/server.sh start
+```
+
+
+
+## 查询
+
+```bash
+curl -sS -G http://127.0.0.1:8788/search \
+  --data-urlencode "query=用 sqlmap 对登录框做 SQL 注入验证" --data-urlencode top_k=5
+```
+

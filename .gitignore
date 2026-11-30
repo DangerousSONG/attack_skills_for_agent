@@ -25,3 +25,8 @@ _index/
 
 # HTTP 路由服务运行期产物(pidfile / 日志, 因机器而异)
 .run/
+
+# skill-hybrid 私有索引产物
+skill-hybrid/_retrieval_index.pkl
+skill-hybrid/_index/
+skill-hybrid/.run/
