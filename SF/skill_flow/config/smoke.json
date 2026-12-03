@@ -1,0 +1,19 @@
+{
+  "system": {},
+  "index": {
+    "input_corpus_path": "data/skills/",
+    "output_index_path": "outputs/indices/smoke/"
+  },
+  "models": {
+    "retriever": {
+      "top_k": 10,
+      "model_name": "BAAI/bge-base-en-v1.5",
+      "query_prompt": "Represent this sentence for searching relevant passages: ",
+      "batch_size": 32,
+      "query_gen": { "enabled": false }
+    },
+    "reranker": { "enabled": false },
+    "deep_reranker": { "enabled": false },
+    "selector": { "enabled": false }
+  }
+}
