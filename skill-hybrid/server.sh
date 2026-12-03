@@ -30,9 +30,10 @@ HERE="$(dirname "$SELF")"
 ROOT="$(cd "$HERE/.." && pwd)"
 SERVER="$HERE/server.py"
 RUN_DIR="$HERE/.run"
-PIDFILE="$RUN_DIR/hybrid.pid"
-LOGFILE="$RUN_DIR/hybrid.log"
 PORT="${HYBRID_PORT:-8788}"
+# pidfile/日志按端口区分: security(8788) 与 all(8789) 两模式可同时运行
+PIDFILE="$RUN_DIR/hybrid-$PORT.pid"
+LOGFILE="$RUN_DIR/hybrid-$PORT.log"
 HOST="${HYBRID_HOST:-0.0.0.0}"
 # 用 ${VAR-default} 而非 ${VAR:-default}: 显式设成空串是"关闭改写"的有效取值, 不能被当成未设
 LIB_PREFIX="${HYBRID_LIB_PREFIX-/opt/attack-skill-library}"
@@ -77,7 +78,9 @@ cmd_start() {
   fi
   rm -f "$PIDFILE"
   [ -f "$SERVER" ] || die "找不到 $SERVER" 3
-  [ -f "$HERE/_retrieval_index.pkl" ] || die "缺关键词索引 → 先跑: $(resolve_py) $HERE/route.py --build" 3
+  # 与 route.py 的 SKILL_INDEX_TAG 约定一致: tagged 语料模式用独立索引文件
+  local idx="$HERE/_retrieval_index${SKILL_INDEX_TAG:+_$SKILL_INDEX_TAG}.pkl"
+  [ -f "$idx" ] || die "缺关键词索引 $idx → 先跑: SKILL_INDEX_TAG=${SKILL_INDEX_TAG:-} $(resolve_py) $HERE/route.py --build" 3
   [ -d "$ROOT/demo/models/BAAI/bge-m3" ] || die "缺 L1 模型权重 → 先跑: bash $ROOT/demo/fetch_models.sh" 3
 
   local py; py="$(resolve_py)"
@@ -91,8 +94,9 @@ cmd_start() {
   esac
   [ -n "$LIB_PREFIX" ] || info "注意: HYBRID_LIB_PREFIX 为空 → 不改写 path, 返回宿主机真实路径"
   info "日志: $LOGFILE"
-  # nohup + 重定向: 脱离当前终端; 日志追加而非覆盖, 便于回看上一次崩溃原因
-  nohup "$py" "$SERVER" --host "$HOST" --port "$PORT" --lib-prefix "$LIB_PREFIX" >>"$LOGFILE" 2>&1 &
+  # setsid + nohup + 重定向: 另起会话脱离进程组(防止调用方 shell 退出时按组清理),
+  # nohup 防 SIGHUP; 日志追加而非覆盖, 便于回看上一次崩溃原因
+  setsid nohup "$py" "$SERVER" --host "$HOST" --port "$PORT" --lib-prefix "$LIB_PREFIX" </dev/null >>"$LOGFILE" 2>&1 &
   local pid=$!
   printf '%s\n' "$pid" > "$PIDFILE"
 

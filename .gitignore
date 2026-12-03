@@ -26,7 +26,10 @@ _index/
 # HTTP 路由服务运行期产物(pidfile / 日志, 因机器而异)
 .run/
 
-# skill-hybrid 私有索引产物
-skill-hybrid/_retrieval_index.pkl
-skill-hybrid/_index/
+# skill-hybrid 私有索引产物(含 SKILL_INDEX_TAG 分模式变体)
+skill-hybrid/_retrieval_index*.pkl
+skill-hybrid/_index*/
 skill-hybrid/.run/
+
+# SRA-Bench 数据集(约 231MB, 由 bench/SRA-Bench/scripts/download_data.py 下载, 不入库)
+bench/SRA-Bench/data/

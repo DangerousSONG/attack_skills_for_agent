@@ -47,8 +47,11 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-INDEX_PKL = os.path.join(HERE, '_retrieval_index.pkl')
-INDEX_DIR = os.path.join(HERE, '_index')
+# SKILL_INDEX_TAG: 语料分模式缓存索引(如 security=仅安全库 / all=全量含SF/bench),
+# 两模式各占一份 pkl/_index, 切换语料不再互相触发全量重建
+_TAG = os.environ.get('SKILL_INDEX_TAG', '')
+INDEX_PKL = os.path.join(HERE, '_retrieval_index%s.pkl' % ('_' + _TAG if _TAG else ''))
+INDEX_DIR = os.path.join(HERE, '_index%s' % ('_' + _TAG if _TAG else ''))
 REGISTRY = os.path.join(HERE, 'entity_registry.json')
 REGISTERED = {'attack-skill-router', 'engagement-discipline', 'java-deserialization-gadget-selector'}
 
