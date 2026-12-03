@@ -1,0 +1,107 @@
+{"query_id": "q001", "query": "目标可能有SQL注入,用自动化工具验证并拖库", "gold": ["exploiting-sql-injection-with-sqlmap", "sqli-sql-injection", "bbqsql-blind-sqlmap"]}
+{"query_id": "q002", "query": "怀疑有SSRF,需要带外(OOB)验证", "gold": ["performing-blind-ssrf-exploitation", "ssrf-sheriff-oob", "ssrfmap-exploit", "ssrf-server-side-request-forgery"]}
+{"query_id": "q003", "query": "检测并利用模板注入SSTI", "gold": ["ssti-server-side-template-injection", "exploiting-template-injection-vulnerabilities"]}
+{"query_id": "q004", "query": "文件上传限制绕过拿webshell", "gold": ["offensive-file-upload", "weevely-webshell"]}
+{"query_id": "q005", "query": "路径遍历读取服务器配置文件", "gold": ["path-traversal-lfi", "performing-directory-traversal-testing"]}
+{"query_id": "q006", "query": "命令注入漏洞检测与利用", "gold": ["cmdi-command-injection", "commix-command-injection"]}
+{"query_id": "q007", "query": "Java反序列化漏洞利用,选择合适的gadget", "gold": ["deserialization-insecure", "exploiting-insecure-deserialization", "serializationdumper-java"]}
+{"query_id": "q008", "query": "XXE外部实体注入测试", "gold": ["testing-for-xxe-injection-vulnerabilities", "testing-for-xml-injection-vulnerabilities"]}
+{"query_id": "q009", "query": "GraphQL接口安全评估与内省查询", "gold": ["performing-graphql-security-assessment", "performing-graphql-introspection-attack"]}
+{"query_id": "q010", "query": "JWT none算法攻击伪造令牌", "gold": ["performing-jwt-none-algorithm-attack", "exploiting-jwt-algorithm-confusion-attack", "jwt-tool-token", "hunt-jwt-crypto", "jwt-inspector"]}
+{"query_id": "q011", "query": "IDOR水平越权漏洞测试", "gold": ["exploiting-idor-vulnerabilities", "testing-api-for-broken-object-level-authorization"]}
+{"query_id": "q012", "query": "API限流/速率限制绕过测试", "gold": ["performing-api-rate-limiting-bypass"]}
+{"query_id": "q013", "query": "目录和隐藏路径爆破发现后台", "gold": ["dirsearch-dir-bruteforce", "feroxbuster-content-discovery", "dirb-dir-scan", "kiterunner-api-routes"]}
+{"query_id": "q014", "query": "从历史存档批量收集带参数URL辅助漏扫", "gold": ["paramspider-param-harvest", "gau-url-history", "waybackurls-history"]}
+{"query_id": "q015", "query": "WordPress站点插件漏洞检测", "gold": ["wpscan-wp-audit"]}
+{"query_id": "q016", "query": "大规模全网快速端口扫描", "gold": ["masscan-internet", "scanning-network-with-nmap-advanced"]}
+{"query_id": "q017", "query": "nmap服务版本识别与脚本扫描", "gold": ["scanning-network-with-nmap-advanced"]}
+{"query_id": "q018", "query": "BloodHound分析域内攻击路径", "gold": ["conducting-internal-reconnaissance-with-bloodhound-ce", "mapping-attack-paths-with-bloodhound-ce", "exploiting-active-directory-with-bloodhound", "performing-active-directory-bloodhound-analysis"]}
+{"query_id": "q019", "query": "用NetExec在SMB上横向验证凭据", "gold": ["moving-laterally-with-netexec", "crackmapexec-smb"]}
+{"query_id": "q020", "query": "Kerberoasting导出服务账户票据并破解", "gold": ["performing-kerberoasting-attack", "exploiting-kerberoasting-with-impacket", "targetedkerberoast-ad"]}
+{"query_id": "q021", "query": "AD CS证书模板ESC1配置错误利用", "gold": ["exploiting-adcs-with-certipy", "exploiting-active-directory-certificate-services-esc1", "windows-ad", "competition-ad-certificate-abuse"]}
+{"query_id": "q022", "query": "影子凭证接管域内账户", "gold": ["abusing-shadow-credentials-for-privesc"]}
+{"query_id": "q023", "query": "约束委派滥用横向到高权限", "gold": ["exploiting-constrained-delegation-abuse"]}
+{"query_id": "q024", "query": "DCSync复制域控目录持久化", "gold": ["conducting-domain-persistence-with-dcsync"]}
+{"query_id": "q025", "query": "Pass-the-Ticket票据传递", "gold": ["conducting-pass-the-ticket-attack"]}
+{"query_id": "q026", "query": "NTLM中继结合ADCS ESC8", "gold": ["relaying-ntlm-for-adcs-esc8", "ntlm-relay-coercion"]}
+{"query_id": "q027", "query": "LDAP枚举域内用户和计算机", "gold": ["ad-ldap-enum-ldap", "windapsearch-ldap-ad", "ldeep-ldap-query", "enum4linux-ng"]}
+{"query_id": "q028", "query": "低权限域账户快速摸底找提权路径", "gold": ["adpeas-quickwin", "deathstar-automation"]}
+{"query_id": "q029", "query": "ACL滥用自动化提权到域管", "gold": ["aclpwn-acl-abuse", "bloodyad-ad-privesc"]}
+{"query_id": "q030", "query": "GPO组策略滥用提权", "gold": ["pygpoabuse-gpo-privesc"]}
+{"query_id": "q031", "query": "抓取lsass进程内存中的凭据", "gold": ["mimikatz-credentials"]}
+{"query_id": "q032", "query": "导出浏览器保存的账号密码", "gold": ["performing-credential-access-with-lazagne", "extracting-browser-history-artifacts", "donpapi-dpapi-harvest"]}
+{"query_id": "q033", "query": "DPAPI保护的密钥和凭据解密", "gold": ["abusing-dpapi-for-credential-access", "extractbitlockerkeys-dpapi"]}
+{"query_id": "q034", "query": "NTLM哈希离线破解", "gold": ["performing-hash-cracking-with-hashcat"]}
+{"query_id": "q035", "query": "已控主机上搭建SOCKS代理穿透内网", "gold": ["3proxy-pivot", "tunneling-and-pivoting", "stowaway-pivot"]}
+{"query_id": "q036", "query": "流量加密隧道规避检测", "gold": ["crypthook-encrypted-tunnel", "sniffjoke-traffic-obf"]}
+{"query_id": "q037", "query": "DNS隧道外传数据", "gold": ["dnsteal-dns-exfil", "dbd-dns-tunnel-shell"]}
+{"query_id": "q038", "query": "敏感数据打包外传", "gold": ["data-exfiltrator", "cloakify-exfil", "offensive-data-exfiltration"]}
+{"query_id": "q039", "query": "图片隐写隐藏外传数据", "gold": ["zsteg-png-stego", "outguess-jpeg-stego", "openstego-general-stego"]}
+{"query_id": "q040", "query": "安卓APP静态安全分析", "gold": ["performing-android-app-static-analysis-with-mobsf", "qark-android"]}
+{"query_id": "q041", "query": "安卓APP动态分析与hook", "gold": ["performing-dynamic-analysis-of-android-app", "dwarf-android-hook", "drozer-android"]}
+{"query_id": "q042", "query": "Docker容器逃逸到宿主机", "gold": ["offensive-container-escape", "container-escape-techniques", "escaping-containers-to-host", "shocker-docker-escape", "deepce-container-escape", "botb-container-attack"]}
+{"query_id": "q043", "query": "Kubernetes集群渗透", "gold": ["performing-kubernetes-penetration-testing", "offensive-k8s-attacks", "kubernetes-pentesting"]}
+{"query_id": "q044", "query": "K8s RBAC配置错误提权审计", "gold": ["auditing-kubernetes-rbac-privilege-escalation", "container-k8s-security", "hunt-k8s"]}
+{"query_id": "q045", "query": "搭建钓鱼演练平台批量发钓鱼邮件", "gold": ["performing-phishing-simulation-with-gophish", "performing-red-team-phishing-with-gophish"]}
+{"query_id": "q046", "query": "反向代理钓鱼页面实时接管会话", "gold": ["modlishka-reverse-proxy-phishing"]}
+{"query_id": "q047", "query": "子域名全量枚举", "gold": ["performing-subdomain-enumeration-with-subfinder", "amass-attack-surface", "sublist3r-passive-subdomains", "findomain-fast-enum", "shuffledns-brute"]}
+{"query_id": "q048", "query": "邮箱和员工OSINT情报收集", "gold": ["osint-collector", "gasmask-osint-all"]}
+{"query_id": "q049", "query": "DNS记录收割与区域枚举", "gold": ["fierce-dns-recon", "dnsmap-subdomain", "adidnsdump-ldap-enum", "zdns-lookup"]}
+{"query_id": "q050", "query": "外部攻击面测绘与资产梳理", "gold": ["amass-attack-surface", "gowitness-screenshot"]}
+{"query_id": "q051", "query": "根据CVE编号查找可用EXP", "gold": ["rext-exploit-db", "offensive-vuln-classes"]}
+{"query_id": "q052", "query": "shellcode编写与编码", "gold": ["armscgen-shellcode", "shellcode-dev", "offensive-shellcode", "shellnoob-shellcode"]}
+{"query_id": "q053", "query": "Windows杀软与EDR规避", "gold": ["edr-evasion", "windows-av-evasion"]}
+{"query_id": "q054", "query": "Linux环境安全限制绕过", "gold": ["linux-security-bypass"]}
+{"query_id": "q055", "query": "权限维持后门方案规划", "gold": ["offensive-persistence", "persistence-planner", "thefatrat-backdoor"]}
+{"query_id": "q056", "query": "Linux本地提权向量排查", "gold": ["linux-privilege-escalation", "offensive-linux-privesc", "suid3num-privesc", "pspy-process-monitor"]}
+{"query_id": "q057", "query": "SUID二进制文件提权", "gold": ["suid3num-privesc", "linux-privilege-escalation"]}
+{"query_id": "q058", "query": "内网流量嗅探抓取明文凭据", "gold": ["net-creds-sniff", "responder-ntlm-poison", "sslsniff-cert-mitm", "driftnet-image-sniff"]}
+{"query_id": "q059", "query": "SSH/RDP等服务的口令爆破", "gold": ["medusa-bruteforce", "brutespray-service-brute", "crowbar-brute", "shreder-ssh-brute", "ssh-penetration-testing"]}
+{"query_id": "q060", "query": "Web登录表单口令爆破", "gold": ["brutemap-smart-brute", "mybff-login-brute", "patator-multi-brute"]}
+{"query_id": "q061", "query": "搭建C2控制框架管理会话", "gold": ["adaptix-c2-framework"]}
+{"query_id": "q062", "query": "主机信息收集坐席排查(windows安全基线核查)", "gold": ["seatbelt-host-survey"]}
+{"query_id": "q063", "query": "查目标邮箱是否在泄露库中出现并收集泄露口令", "gold": ["h8mail-breach-hunting", "cr3dov3r-leak-lookup", "pwnedornot-breach"]}
+{"query_id": "q064", "query": "目标站在CDN后面,找真实IP并做旁站与资产归并", "gold": ["fav-up-favicon-lookup", "hosthunter-sweep", "favfreak-favicon-hash"]}
+{"query_id": "q065", "query": "用 Shodan 批量测绘 IP 段资产并做信誉分析", "gold": ["shodanhat-shodan-query", "performing-ip-reputation-analysis-with-shodan", "asnmap-network-recon", "shodan-reconnaissance"]}
+{"query_id": "q066", "query": "扫描目标云存储 bucket 配置错误与未授权访问", "gold": ["s3enum-bucket-scan", "sandcastle-s3", "cloud-saas-exposure"]}
+{"query_id": "q067", "query": "从 GitHub 仓库挖掘目标泄露的密钥和凭据", "gold": ["trufflehog-secret-scan", "gitgraber-secrets", "git-wild-hunt-secrets", "github-secret-hunting"]}
+{"query_id": "q068", "query": "生成免杀木马并捆绑正常程序诱导执行", "gold": ["thefatrat-backdoor", "payload-crafter"]}
+{"query_id": "q069", "query": "快速生成反弹 shell 的一句话命令", "gold": ["reverse-shell-techniques", "shellpop-shell-gen", "hoaxshell-powershell"]}
+{"query_id": "q070", "query": "RTSP 摄像头未授权访问与弱口令验证", "gold": ["cameradar-rtsp"]}
+{"query_id": "q071", "query": "向目标 npm/PyPI 生态发起依赖混淆投毒", "gold": ["offensive-dependency-confusion", "dependency-confusion", "supply-chain-attack", "supply-chain-attack-recon"]}
+{"query_id": "q072", "query": "从 CI/CD 流水线窃取密钥与 runner 凭据", "gold": ["offensive-cicd-secrets", "offensive-cicd-pipeline", "cicd-supply-chain", "self-hosted-runner-poisoning", "cicd-pipeline-attack", "gitlab-public-recon", "competition-supply-chain"]}
+{"query_id": "q073", "query": "上传 webshell 后做交互式管理与后渗透", "gold": ["pwncat-shell-manager", "phpsploit-c2-console", "shellme-webshell", "webshell-deploy", "webshell-management"]}
+{"query_id": "q074", "query": "在 Windows 上建立持久化后门(计划任务/自启动)", "gold": ["offensive-persistence", "persistence-planner", "red-team-ops", "persist-maintain"]}
+{"query_id": "q075", "query": "Windows 本地提权:UAC 绕过与补丁缺失利用", "gold": ["uacme-uac-bypass", "privesc-windows", "wesng-windows-exploit", "privilege-escalation-methods"]}
+{"query_id": "q076", "query": "清理入侵痕迹:日志擦除与时间戳伪造", "gold": ["ropeadope-logclean", "moonwalk-anti-forensic", "saruman-anti-forensic"]}
+{"query_id": "q077", "query": "用系统自带工具下载并执行 payload", "gold": ["lolbas-living-off-land", "m3-gen-msbuild"]}
+{"query_id": "q078", "query": "内网 SMB 共享梳理定位敏感文件", "gold": ["smbmap-share-enum", "finduncommonshares-smb-hunt", "manspider-smb-spider", "nxc-cme"]}
+{"query_id": "q079", "query": "用 wmiexec 在目标机远程执行命令横向移动", "gold": ["performing-lateral-movement-with-wmiexec", "impacket-protocol-exec", "windows-lateral-movement", "impacket-toolkit"]}
+{"query_id": "q080", "query": "对目标磁盘做取证镜像采集固证", "gold": ["acquiring-disk-image-with-dd-and-dcfldd"]}
+{"query_id": "q081", "query": "对目标屏幕定时截图并记录键盘输入", "gold": ["scrying-multi-screenshot", "witnessme-web-shot", "offensive-keylogger-arch"]}
+{"query_id": "q082", "query": "用 ICMP 隧道建立隐蔽反弹通道", "gold": ["icmpsh-reverse"]}
+{"query_id": "q083", "query": "通用隐写检测与隐藏数据提取", "gold": ["openstego-general-stego"]}
+{"query_id": "q084", "query": "对目标 Web 服务做慢速拒绝服务压测", "gold": ["slowhttptest-dos"]}
+{"query_id": "q085", "query": "对 LLM 应用做提示注入并窃取系统提示词", "gold": ["testing-for-system-prompt-leakage", "llm-prompt-injection", "red-teaming-llms-with-garak", "hunt-llm-ai"]}
+{"query_id": "q086", "query": "用 PyRIT 编排多轮越狱与红队测试", "gold": ["orchestrating-llm-attacks-with-pyrit", "ai-pentesting", "hexstrike-ai"]}
+{"query_id": "q087", "query": "给木马伪造数字签名绕过杀软信誉查杀", "gold": ["sigthief-signature", "limelighter-forge"]}
+{"query_id": "q088", "query": "CTF pwn:栈溢出构造 ROP 链拿 shell", "gold": ["ctf-pwn", "angrop-rop-gen", "offensive-basic-exploitation", "pwn-chain"]}
+{"query_id": "q089", "query": "用 AFL++ 对目标二进制 fuzz 找崩溃", "gold": ["performing-fuzzing-with-aflplusplus", "offensive-fuzzing", "aflpp"]}
+{"query_id": "q090", "query": "审计 Solidity 智能合约找重入与权限漏洞", "gold": ["slither-solidity-audit", "smart-contract-security", "mev-security"]}
+{"query_id": "q091", "query": "RSA 公钥参数过弱,分解恢复私钥", "gold": ["rsactftool", "rsatool-rsa-attack", "rsa-attack-techniques"]}
+{"query_id": "q092", "query": "利用 padding oracle 攻击 CBC 加密密文", "gold": ["padre-padding-oracle", "rustpad-oracle-gui", "offensive-crypto-attacks", "crypto-web-attack"]}
+{"query_id": "q093", "query": "iOS 应用渗透:分析 Keychain 与导出 IPA", "gold": ["performing-ios-app-security-assessment", "needle-ios-pentest", "bagbak-ios-decrypt", "ios-redteam-pipeline", "competition-ios-runtime"]}
+{"query_id": "q094", "query": "用 Sliver 或 Havoc 搭建 C2 管理 beacon", "gold": ["operating-sliver-c2", "building-red-team-c2-infrastructure-with-havoc", "operating-havoc-c2"]}
+{"query_id": "q095", "query": "识别 WAF 类型并构造规则绕过", "gold": ["wafw00f-waf-detect", "performing-web-application-firewall-bypass"]}
+{"query_id": "q096", "query": "内网全网段快速存活与端口扫描", "gold": ["fscan-intranet", "naabu-portscan", "rustscan-speed"]}
+{"query_id": "q097", "query": "SNMP 批量 community 字符串爆破与信息收集", "gold": ["onesixtyone-snmp-scan", "braa-snmp-mass"]}
+{"query_id": "q098", "query": "Kerberos 用户枚举与口令喷洒", "gold": ["kerbrute-kerberos-enum", "sprayingtoolkit-idp-spray", "sprayhound-ad-spray", "kerberos-advanced-attack", "ad-attacks", "active-directory-attacks"]}
+{"query_id": "q099", "query": "Office365 邮箱账号口令喷洒", "gold": ["o365spray-m365", "spray365-o365", "msmailprobe-o365"]}
+{"query_id": "q100", "query": "对加密 zip 做已知明文攻击恢复口令", "gold": ["bkcrack-zip-plaintext", "competition-zip-archive"]}
+{"query_id": "q101", "query": "自定义规则生成密码字典(社工信息)", "gold": ["cewl-wordlist", "crunch-wordlist", "pydictor-wordlist"]}
+{"query_id": "q102", "query": "识别未知哈希类型选对破解方式", "gold": ["name-that-hash", "omnihash-hash-id", "hash-attack-techniques"]}
+{"query_id": "q103", "query": "伪造钓鱼邮件做 SPF/DMARC 绕过测试", "gold": ["simpleemailspoofer", "smtptester-spoof", "email-header-injection"]}
+{"query_id": "q104", "query": "从 JS 文件提取隐藏接口与硬编码密钥", "gold": ["graphinder-js-endpoints", "hakrawler-fast-crawler", "apkleaks-endpoint-scan", "js-secrets-extraction", "js-analyzer", "js-api-extract"]}
+{"query_id": "q105", "query": "子域名接管检测:悬空的 CNAME 与过期云资源", "gold": ["subjack-takeover", "subzy-takeover-check", "subover-takeover", "hunt-subdomain"]}
+{"query_id": "q106", "query": "给宏文档做 VBA stomping 绕过静态查杀", "gold": ["evilclippy-macro-hide", "dkmc-macro-gen"]}
+{"query_id": "q107", "query": "剥离 EDR 用户态 hook 运行敏感载荷", "gold": ["offensive-edr-evasion", "evasion-specialist", "edr-bypass-re"]}

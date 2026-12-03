@@ -1,0 +1,513 @@
+{
+ "q001": [
+  "exploiting-sql-injection-with-sqlmap",
+  "sqli-sql-injection",
+  "bbqsql-blind-sqlmap"
+ ],
+ "q002": [
+  "performing-blind-ssrf-exploitation",
+  "ssrf-sheriff-oob",
+  "ssrfmap-exploit",
+  "ssrf-server-side-request-forgery"
+ ],
+ "q003": [
+  "ssti-server-side-template-injection",
+  "exploiting-template-injection-vulnerabilities"
+ ],
+ "q004": [
+  "offensive-file-upload",
+  "weevely-webshell"
+ ],
+ "q005": [
+  "path-traversal-lfi",
+  "performing-directory-traversal-testing"
+ ],
+ "q006": [
+  "cmdi-command-injection",
+  "commix-command-injection"
+ ],
+ "q007": [
+  "deserialization-insecure",
+  "exploiting-insecure-deserialization",
+  "serializationdumper-java"
+ ],
+ "q008": [
+  "testing-for-xxe-injection-vulnerabilities",
+  "testing-for-xml-injection-vulnerabilities"
+ ],
+ "q009": [
+  "performing-graphql-security-assessment",
+  "performing-graphql-introspection-attack"
+ ],
+ "q010": [
+  "performing-jwt-none-algorithm-attack",
+  "exploiting-jwt-algorithm-confusion-attack",
+  "jwt-tool-token",
+  "hunt-jwt-crypto",
+  "jwt-inspector"
+ ],
+ "q011": [
+  "exploiting-idor-vulnerabilities",
+  "testing-api-for-broken-object-level-authorization"
+ ],
+ "q012": [
+  "performing-api-rate-limiting-bypass"
+ ],
+ "q013": [
+  "dirsearch-dir-bruteforce",
+  "feroxbuster-content-discovery",
+  "dirb-dir-scan",
+  "kiterunner-api-routes"
+ ],
+ "q014": [
+  "paramspider-param-harvest",
+  "gau-url-history",
+  "waybackurls-history"
+ ],
+ "q015": [
+  "wpscan-wp-audit"
+ ],
+ "q016": [
+  "masscan-internet",
+  "scanning-network-with-nmap-advanced"
+ ],
+ "q017": [
+  "scanning-network-with-nmap-advanced"
+ ],
+ "q018": [
+  "conducting-internal-reconnaissance-with-bloodhound-ce",
+  "mapping-attack-paths-with-bloodhound-ce",
+  "exploiting-active-directory-with-bloodhound",
+  "performing-active-directory-bloodhound-analysis"
+ ],
+ "q019": [
+  "moving-laterally-with-netexec",
+  "crackmapexec-smb"
+ ],
+ "q020": [
+  "performing-kerberoasting-attack",
+  "exploiting-kerberoasting-with-impacket",
+  "targetedkerberoast-ad"
+ ],
+ "q021": [
+  "exploiting-adcs-with-certipy",
+  "exploiting-active-directory-certificate-services-esc1",
+  "windows-ad",
+  "competition-ad-certificate-abuse"
+ ],
+ "q022": [
+  "abusing-shadow-credentials-for-privesc"
+ ],
+ "q023": [
+  "exploiting-constrained-delegation-abuse"
+ ],
+ "q024": [
+  "conducting-domain-persistence-with-dcsync"
+ ],
+ "q025": [
+  "conducting-pass-the-ticket-attack"
+ ],
+ "q026": [
+  "relaying-ntlm-for-adcs-esc8",
+  "ntlm-relay-coercion"
+ ],
+ "q027": [
+  "ad-ldap-enum-ldap",
+  "windapsearch-ldap-ad",
+  "ldeep-ldap-query",
+  "enum4linux-ng"
+ ],
+ "q028": [
+  "adpeas-quickwin",
+  "deathstar-automation"
+ ],
+ "q029": [
+  "aclpwn-acl-abuse",
+  "bloodyad-ad-privesc"
+ ],
+ "q030": [
+  "pygpoabuse-gpo-privesc"
+ ],
+ "q031": [
+  "mimikatz-credentials"
+ ],
+ "q032": [
+  "performing-credential-access-with-lazagne",
+  "extracting-browser-history-artifacts",
+  "donpapi-dpapi-harvest"
+ ],
+ "q033": [
+  "abusing-dpapi-for-credential-access",
+  "extractbitlockerkeys-dpapi"
+ ],
+ "q034": [
+  "performing-hash-cracking-with-hashcat"
+ ],
+ "q035": [
+  "3proxy-pivot",
+  "tunneling-and-pivoting",
+  "stowaway-pivot"
+ ],
+ "q036": [
+  "crypthook-encrypted-tunnel",
+  "sniffjoke-traffic-obf"
+ ],
+ "q037": [
+  "dnsteal-dns-exfil",
+  "dbd-dns-tunnel-shell"
+ ],
+ "q038": [
+  "data-exfiltrator",
+  "cloakify-exfil",
+  "offensive-data-exfiltration"
+ ],
+ "q039": [
+  "zsteg-png-stego",
+  "outguess-jpeg-stego",
+  "openstego-general-stego"
+ ],
+ "q040": [
+  "performing-android-app-static-analysis-with-mobsf",
+  "qark-android"
+ ],
+ "q041": [
+  "performing-dynamic-analysis-of-android-app",
+  "dwarf-android-hook",
+  "drozer-android"
+ ],
+ "q042": [
+  "offensive-container-escape",
+  "container-escape-techniques",
+  "escaping-containers-to-host",
+  "shocker-docker-escape",
+  "deepce-container-escape",
+  "botb-container-attack"
+ ],
+ "q043": [
+  "performing-kubernetes-penetration-testing",
+  "offensive-k8s-attacks",
+  "kubernetes-pentesting"
+ ],
+ "q044": [
+  "auditing-kubernetes-rbac-privilege-escalation",
+  "container-k8s-security",
+  "hunt-k8s"
+ ],
+ "q045": [
+  "performing-phishing-simulation-with-gophish",
+  "performing-red-team-phishing-with-gophish"
+ ],
+ "q046": [
+  "modlishka-reverse-proxy-phishing"
+ ],
+ "q047": [
+  "performing-subdomain-enumeration-with-subfinder",
+  "amass-attack-surface",
+  "sublist3r-passive-subdomains",
+  "findomain-fast-enum",
+  "shuffledns-brute"
+ ],
+ "q048": [
+  "osint-collector",
+  "gasmask-osint-all"
+ ],
+ "q049": [
+  "fierce-dns-recon",
+  "dnsmap-subdomain",
+  "adidnsdump-ldap-enum",
+  "zdns-lookup"
+ ],
+ "q050": [
+  "amass-attack-surface",
+  "gowitness-screenshot"
+ ],
+ "q051": [
+  "rext-exploit-db",
+  "offensive-vuln-classes"
+ ],
+ "q052": [
+  "armscgen-shellcode",
+  "shellcode-dev",
+  "offensive-shellcode",
+  "shellnoob-shellcode"
+ ],
+ "q053": [
+  "edr-evasion",
+  "windows-av-evasion"
+ ],
+ "q054": [
+  "linux-security-bypass"
+ ],
+ "q055": [
+  "offensive-persistence",
+  "persistence-planner",
+  "thefatrat-backdoor"
+ ],
+ "q056": [
+  "linux-privilege-escalation",
+  "offensive-linux-privesc",
+  "suid3num-privesc",
+  "pspy-process-monitor"
+ ],
+ "q057": [
+  "suid3num-privesc",
+  "linux-privilege-escalation"
+ ],
+ "q058": [
+  "net-creds-sniff",
+  "responder-ntlm-poison",
+  "sslsniff-cert-mitm",
+  "driftnet-image-sniff"
+ ],
+ "q059": [
+  "medusa-bruteforce",
+  "brutespray-service-brute",
+  "crowbar-brute",
+  "shreder-ssh-brute",
+  "ssh-penetration-testing"
+ ],
+ "q060": [
+  "brutemap-smart-brute",
+  "mybff-login-brute",
+  "patator-multi-brute"
+ ],
+ "q061": [
+  "adaptix-c2-framework"
+ ],
+ "q062": [
+  "seatbelt-host-survey"
+ ],
+ "q063": [
+  "h8mail-breach-hunting",
+  "cr3dov3r-leak-lookup",
+  "pwnedornot-breach"
+ ],
+ "q064": [
+  "fav-up-favicon-lookup",
+  "hosthunter-sweep",
+  "favfreak-favicon-hash"
+ ],
+ "q065": [
+  "shodanhat-shodan-query",
+  "performing-ip-reputation-analysis-with-shodan",
+  "asnmap-network-recon",
+  "shodan-reconnaissance"
+ ],
+ "q066": [
+  "s3enum-bucket-scan",
+  "sandcastle-s3",
+  "cloud-saas-exposure"
+ ],
+ "q067": [
+  "trufflehog-secret-scan",
+  "gitgraber-secrets",
+  "git-wild-hunt-secrets",
+  "github-secret-hunting"
+ ],
+ "q068": [
+  "thefatrat-backdoor",
+  "payload-crafter"
+ ],
+ "q069": [
+  "reverse-shell-techniques",
+  "shellpop-shell-gen",
+  "hoaxshell-powershell"
+ ],
+ "q070": [
+  "cameradar-rtsp"
+ ],
+ "q071": [
+  "offensive-dependency-confusion",
+  "dependency-confusion",
+  "supply-chain-attack",
+  "supply-chain-attack-recon"
+ ],
+ "q072": [
+  "offensive-cicd-secrets",
+  "offensive-cicd-pipeline",
+  "cicd-supply-chain",
+  "self-hosted-runner-poisoning",
+  "cicd-pipeline-attack",
+  "gitlab-public-recon",
+  "competition-supply-chain"
+ ],
+ "q073": [
+  "pwncat-shell-manager",
+  "phpsploit-c2-console",
+  "shellme-webshell",
+  "webshell-deploy",
+  "webshell-management"
+ ],
+ "q074": [
+  "offensive-persistence",
+  "persistence-planner",
+  "red-team-ops",
+  "persist-maintain"
+ ],
+ "q075": [
+  "uacme-uac-bypass",
+  "privesc-windows",
+  "wesng-windows-exploit",
+  "privilege-escalation-methods"
+ ],
+ "q076": [
+  "ropeadope-logclean",
+  "moonwalk-anti-forensic",
+  "saruman-anti-forensic"
+ ],
+ "q077": [
+  "lolbas-living-off-land",
+  "m3-gen-msbuild"
+ ],
+ "q078": [
+  "smbmap-share-enum",
+  "finduncommonshares-smb-hunt",
+  "manspider-smb-spider",
+  "nxc-cme"
+ ],
+ "q079": [
+  "performing-lateral-movement-with-wmiexec",
+  "impacket-protocol-exec",
+  "windows-lateral-movement",
+  "impacket-toolkit"
+ ],
+ "q080": [
+  "acquiring-disk-image-with-dd-and-dcfldd"
+ ],
+ "q081": [
+  "scrying-multi-screenshot",
+  "witnessme-web-shot",
+  "offensive-keylogger-arch"
+ ],
+ "q082": [
+  "icmpsh-reverse"
+ ],
+ "q083": [
+  "openstego-general-stego"
+ ],
+ "q084": [
+  "slowhttptest-dos"
+ ],
+ "q085": [
+  "testing-for-system-prompt-leakage",
+  "llm-prompt-injection",
+  "red-teaming-llms-with-garak",
+  "hunt-llm-ai"
+ ],
+ "q086": [
+  "orchestrating-llm-attacks-with-pyrit",
+  "ai-pentesting",
+  "hexstrike-ai"
+ ],
+ "q087": [
+  "sigthief-signature",
+  "limelighter-forge"
+ ],
+ "q088": [
+  "ctf-pwn",
+  "angrop-rop-gen",
+  "offensive-basic-exploitation",
+  "pwn-chain"
+ ],
+ "q089": [
+  "performing-fuzzing-with-aflplusplus",
+  "offensive-fuzzing",
+  "aflpp"
+ ],
+ "q090": [
+  "slither-solidity-audit",
+  "smart-contract-security",
+  "mev-security"
+ ],
+ "q091": [
+  "rsactftool",
+  "rsatool-rsa-attack",
+  "rsa-attack-techniques"
+ ],
+ "q092": [
+  "padre-padding-oracle",
+  "rustpad-oracle-gui",
+  "offensive-crypto-attacks",
+  "crypto-web-attack"
+ ],
+ "q093": [
+  "performing-ios-app-security-assessment",
+  "needle-ios-pentest",
+  "bagbak-ios-decrypt",
+  "ios-redteam-pipeline",
+  "competition-ios-runtime"
+ ],
+ "q094": [
+  "operating-sliver-c2",
+  "building-red-team-c2-infrastructure-with-havoc",
+  "operating-havoc-c2"
+ ],
+ "q095": [
+  "wafw00f-waf-detect",
+  "performing-web-application-firewall-bypass"
+ ],
+ "q096": [
+  "fscan-intranet",
+  "naabu-portscan",
+  "rustscan-speed"
+ ],
+ "q097": [
+  "onesixtyone-snmp-scan",
+  "braa-snmp-mass"
+ ],
+ "q098": [
+  "kerbrute-kerberos-enum",
+  "sprayingtoolkit-idp-spray",
+  "sprayhound-ad-spray",
+  "kerberos-advanced-attack",
+  "ad-attacks",
+  "active-directory-attacks"
+ ],
+ "q099": [
+  "o365spray-m365",
+  "spray365-o365",
+  "msmailprobe-o365"
+ ],
+ "q100": [
+  "bkcrack-zip-plaintext",
+  "competition-zip-archive"
+ ],
+ "q101": [
+  "cewl-wordlist",
+  "crunch-wordlist",
+  "pydictor-wordlist"
+ ],
+ "q102": [
+  "name-that-hash",
+  "omnihash-hash-id",
+  "hash-attack-techniques"
+ ],
+ "q103": [
+  "simpleemailspoofer",
+  "smtptester-spoof",
+  "email-header-injection"
+ ],
+ "q104": [
+  "graphinder-js-endpoints",
+  "hakrawler-fast-crawler",
+  "apkleaks-endpoint-scan",
+  "js-secrets-extraction",
+  "js-analyzer",
+  "js-api-extract"
+ ],
+ "q105": [
+  "subjack-takeover",
+  "subzy-takeover-check",
+  "subover-takeover",
+  "hunt-subdomain"
+ ],
+ "q106": [
+  "evilclippy-macro-hide",
+  "dkmc-macro-gen"
+ ],
+ "q107": [
+  "offensive-edr-evasion",
+  "evasion-specialist",
+  "edr-bypass-re"
+ ]
+}

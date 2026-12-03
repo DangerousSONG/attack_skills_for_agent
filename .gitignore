@@ -31,5 +31,31 @@ skill-hybrid/_retrieval_index*.pkl
 skill-hybrid/_index*/
 skill-hybrid/.run/
 
+# ---- 第三方/实验目录: 只入库代码与文档, 排除数据集/模型/虚拟环境/运行产物 ----
+# 注意: SF、SR/SkillRouter、bench/skillsbench、bench/terminal-bench 各自带 .git(克隆仓),
+# 不要 git add 这些目录本身(会产生 gitlink), 按子路径添加代码目录
+
+# SF (SkillFlow): data=36k 爬取技能库, outputs=运行产物, .venv=虚拟环境
+SF/.venv/
+SF/data/
+SF/outputs/
+
+# SR (SkillRouter): models=模型权重, data=数据集
+SR/SkillRouter/.venv/
+SR/SkillRouter/models/
+SR/SkillRouter/data/
+SR/SkillRouter/outputs/
+
+# bench (评测集): tasks/original-tasks 为任务数据
+bench/skillsbench/tasks/
+bench/skillsbench/tasks-extra/
+bench/terminal-bench/original-tasks/
 # SRA-Bench 数据集(约 231MB, 由 bench/SRA-Bench/scripts/download_data.py 下载, 不入库)
 bench/SRA-Bench/data/
+
+# experiment (实验): work*/indices/outputs/logs/data 为运行产物与索引
+experiment/**/work*/
+experiment/**/indices/
+experiment/**/outputs/
+experiment/**/logs/
+experiment/common/data/

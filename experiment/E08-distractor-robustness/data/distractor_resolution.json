@@ -1,0 +1,54 @@
+{
+ "tasks_with_distractors": 5,
+ "distractor_names_total": [
+  "cache-policy-comparison",
+  "database-migration",
+  "demand-forecasting",
+  "geospatial-utils",
+  "python-testing",
+  "scrapy",
+  "selenium",
+  "temporal-signal-engineering",
+  "time-series-analysis",
+  "web-scraping"
+ ],
+ "resolved": {
+  "cache-policy-comparison": "/home/panjiahao/safe-range/attack_skills_for_agent/bench/skillsbench/tasks/llm-prefix-cache-replay/environment/skills/cache-policy-comparison/SKILL.md"
+ },
+ "skipped": {
+  "web-scraping": "manufacturing-codebook-normalization",
+  "database-migration": "manufacturing-codebook-normalization",
+  "demand-forecasting": "manufacturing-codebook-normalization",
+  "geospatial-utils": "manufacturing-equipment-maintenance",
+  "python-testing": "manufacturing-equipment-maintenance",
+  "time-series-analysis": "manufacturing-fjsp-optimization",
+  "temporal-signal-engineering": "manufacturing-fjsp-optimization",
+  "selenium": "travel-planning",
+  "scrapy": "travel-planning"
+ },
+ "resolution_rate": 0.1,
+ "task_map": {
+  "llm-prefix-cache-replay": [
+   "cache-policy-comparison"
+  ],
+  "manufacturing-codebook-normalization": [
+   "web-scraping",
+   "database-migration",
+   "demand-forecasting"
+  ],
+  "manufacturing-equipment-maintenance": [
+   "geospatial-utils",
+   "python-testing",
+   "demand-forecasting"
+  ],
+  "manufacturing-fjsp-optimization": [
+   "geospatial-utils",
+   "time-series-analysis",
+   "temporal-signal-engineering"
+  ],
+  "travel-planning": [
+   "selenium",
+   "scrapy"
+  ]
+ }
+}
