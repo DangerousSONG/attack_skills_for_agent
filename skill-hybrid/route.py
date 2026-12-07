@@ -64,6 +64,17 @@ LOW_SIM_TAU = 0.30                       # 词面强信号阈值 (沿用 funnel 
 TAU = 0.05  # 弃权阈值, eval_hybrid.py 扫描标定: 金标误弃权 1.9%, 噪声拒识 5/5
 CVE_RE = re.compile(r'CVE-\d{4}-\d{4,7}', re.I)
 
+# ---- body 片段离线索引 (第4路召回; 默认关闭, 领域无关, 纯架构扩展) ----
+# 动机: golden_set_v2 误差分析(2026-12-07) 70 条 test 中 19 条为召回失败——
+# 金标技能因 name+desc 无语义匹配而根本不进候选池(典型: 隧道/跳板/横移 paraphrase)。
+# 本改动把技能正文切片离线编码进索引, 查询时只编码短查询句做点积, 不增加 CE 输入长度,
+# 因此对查询延迟的影响是 "+候选多排几个 CE" 而非 SR 式的长文重排。
+BODY_INDEX = os.environ.get('SKILL_BODY_INDEX', '') not in ('', '0', 'false')
+BODY_FRAG_CHARS = int(os.environ.get('SKILL_BODY_FRAG_CHARS', '512'))   # 片段目标长度
+BODY_MAX_FRAGS = int(os.environ.get('SKILL_BODY_MAX_FRAGS', '6'))       # 每条技能最多片段数
+BODY_FENCE_RE = re.compile(r'```.*?```', re.S)      # 剥代码块 (攻击技能 body 大量 payload)
+BODY_INLINE_RE = re.compile(r'`[^`\n]*`')          # 剥行内代码
+
 
 def err(msg):
     sys.stderr.write('[skill-hybrid] %s\n' % msg)
@@ -190,6 +201,89 @@ def load_embeddings(slugs, texts, rebuild=False):
     return emb, model
 
 
+# ---------------------------------------------------------------- body 片段离线索引
+def body_fragments(md_text):
+    """SKILL.md 正文 -> 散文片段列表。
+
+    剥 frontmatter / 代码块 / 行内代码 (攻击技能 body 大量 payload, 直接编码会稀释语义),
+    段落按 <=BODY_FRAG_CHARS 打包, 超长段落硬切, 每条技能最多 BODY_MAX_FRAGS 段。
+    只依赖 "技能库有正文" 这一前提, 对任意领域技能库适用。
+    """
+    fm = re.search(r'^---\n.*?\n---\n?', md_text, re.S)
+    body = md_text[fm.end():] if fm else md_text
+    body = BODY_FENCE_RE.sub(' ', body)
+    body = BODY_INLINE_RE.sub(' ', body)
+    paras = [p.strip() for p in re.split(r'\n\s*\n', body) if p.strip()]
+    frags, cur = [], ''
+    for p in paras:
+        p = re.sub(r'\s+', ' ', p)
+        if len(p) > BODY_FRAG_CHARS:
+            if cur:
+                frags.append(cur)
+                cur = ''
+            frags.extend(p[i:i + BODY_FRAG_CHARS]
+                         for i in range(0, len(p), BODY_FRAG_CHARS))
+            continue
+        if cur and len(cur) + len(p) + 1 > BODY_FRAG_CHARS:
+            frags.append(cur)
+            cur = p
+        else:
+            cur = (cur + ' ' + p).strip()
+    if cur:
+        frags.append(cur)
+    return [f for f in frags if len(f) >= 20][:BODY_MAX_FRAGS]
+
+
+def build_body_frags(docs):
+    """docs -> (frag_texts, frag_slugs), 按 slug 排序保证缓存签名稳定。"""
+    frags, frag_slugs = [], []
+    for s in sorted(docs):
+        try:
+            text = io.open(docs[s][3], encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        for f in body_fragments(text):
+            frags.append(f)
+            frag_slugs.append(s)
+    return frags, frag_slugs
+
+
+def load_body_index(docs, enc, rebuild=False):
+    """body 片段 embedding: 离线一次性编码, 缓存在 _index{tag}/body_embs_*.npz。
+
+    缓存签名 = md5(frag_slugs + 片段文本 + 片段参数), 语料/参数变动自动重编码;
+    查询期永不重建 (除非签名不匹配, 说明语料真的变了)。
+    返回 (emb[n_frag, dim], frag_slugs list, slug -> row indices)。
+    """
+    import hashlib
+    frags, frag_slugs = build_body_frags(docs)
+    sig = hashlib.md5(('\n'.join(frag_slugs) + '\n@@\n' + '\n'.join(frags)
+                       + '\n@@%d,%d' % (BODY_FRAG_CHARS, BODY_MAX_FRAGS)
+                       ).encode('utf-8')).hexdigest()
+    os.makedirs(INDEX_DIR, exist_ok=True)
+    path = os.path.join(INDEX_DIR, 'body_embs_%s.npz' % _emb_cache_name())
+    if not rebuild and os.path.exists(path):
+        z = np.load(path)
+        if str(z['sig']) == sig:
+            err('body 片段索引命中缓存: %d 段 %s' % (len(z['frag_slugs']), z['emb'].shape))
+            return z['emb'], list(z['frag_slugs']), _frag_rows(z['frag_slugs'])
+        err('body 片段索引已过期(语料或参数变动), 重新编码')
+    err('编码 body 片段 %d 段 (%d skills, model=%s) ...'
+        % (len(frags), len(set(frag_slugs)), EMB_MODEL))
+    emb = enc.encode(frags, batch_size=64, normalize_embeddings=True,
+                     show_progress_bar=False).astype('float32')
+    np.savez_compressed(path, sig=np.array(sig), frag_slugs=np.array(frag_slugs), emb=emb)
+    err('body 片段索引已写入: %s %s' % (path, emb.shape))
+    return emb, frag_slugs, _frag_rows(np.array(frag_slugs))
+
+
+def _frag_rows(frag_slugs):
+    rows = {}
+    for i, s in enumerate(frag_slugs):
+        rows.setdefault(str(s), []).append(i)
+    return rows
+
+
 def load_reranker():
     try:
         from sentence_transformers import CrossEncoder
@@ -220,6 +314,11 @@ class HybridRouter(object):
                                                      idx['X'], idx['bm25'])
         l1_texts = ['%s %s' % (self.docs[s][0], self.docs[s][1]) for s in self.slugs]
         self.emb, self.enc = load_embeddings(self.slugs, l1_texts, rebuild_index)
+        self.body = None                       # {'emb', 'frag_slugs', 'rows'} or None
+        if BODY_INDEX:
+            bemb, fslugs, rows = load_body_index(self.docs, self.enc, rebuild_index)
+            self.body = {'emb': bemb, 'frag_slugs': fslugs, 'rows': rows}
+            err('body 片段召回通道已启用: %d 条技能有正文片段' % len(rows))
         self._reranker = None
         self.ready_ms = (time.time() - t0) * 1000
         err('HybridRouter 就绪: %d 条语料, 一次性加载 %.0fms' % (len(self.slugs), self.ready_ms))
@@ -256,7 +355,16 @@ class HybridRouter(object):
         q_emb = self.enc.encode([query], normalize_embeddings=True,
                                 show_progress_bar=False)
         rm_e = self._rank_map((q_emb @ self.emb.T)[0], slugs)
-        fused = {s: (1.0 / (K0 + rm_t[s]) + 1.0 / (K0 + rm_b[s]) + 1.0 / (K0 + rm_e[s]))
+        # ---- L2.5: body 片段召回 (离线索引, 查询时仅短查询句编码 + 点积)
+        rm_be = {}
+        if self.body is not None:
+            sim_frag = (q_emb @ self.body['emb'].T)[0]
+            slug_best = {s: max(float(sim_frag[r]) for r in rows)
+                         for s, rows in self.body['rows'].items()}
+            rm_be = self._rank_map(np.array([slug_best.get(s, -1.0) for s in slugs]),
+                                   slugs)
+        fused = {s: (1.0 / (K0 + rm_t[s]) + 1.0 / (K0 + rm_b[s]) + 1.0 / (K0 + rm_e[s])
+                     + (1.0 / (K0 + rm_be[s]) if rm_be else 0.0))
                  for s in slugs}
         cands = sorted(slugs, key=lambda s: -fused[s])[:pool]
         for s in pinned:
@@ -304,8 +412,10 @@ class HybridRouter(object):
         for s in top_cands:
             d = docs[s]
             desc = d[1] if len(d[1]) <= desc_chars else d[1][:desc_chars] + '…'
-            routes = [name for name, rm in (('tfidf', rm_t), ('bm25', rm_b), ('emb', rm_e))
-                      if rm.get(s, 10 ** 9) <= pool]
+            chan = [('tfidf', rm_t), ('bm25', rm_b), ('emb', rm_e)]
+            if rm_be:
+                chan.append(('body-emb', rm_be))
+            routes = [name for name, rm in chan if rm.get(s, 10 ** 9) <= pool]
             if s in pinned:
                 routes.insert(0, 'l1')
             out.append({'slug': s, 'name': d[0], 'description': desc, 'path': d[3],
@@ -323,6 +433,7 @@ class HybridRouter(object):
                      'l2_top_sim': round(l2_top_sim, 4),
                      'low_confidence': (not pinned) and l2_top_sim < LOW_SIM_TAU,
                      'emb_model': EMB_MODEL,
+                     'body_index': self.body is not None,
                      'recall_ms': round(1000 * t_recall, 1),
                      'ce_ms': round(1000 * t_ce, 1)},
         }
@@ -344,7 +455,9 @@ def main():
         docs = load_corpus()
         build_index(docs)
         slugs = sorted(docs)
-        load_embeddings(slugs, ['%s %s' % (docs[s][0], docs[s][1]) for s in slugs])
+        _, enc = load_embeddings(slugs, ['%s %s' % (docs[s][0], docs[s][1]) for s in slugs])
+        if BODY_INDEX:
+            load_body_index(docs, enc, rebuild=True)
         return 0
     if not a.query:
         ap.error('缺少 query (或 --build)')

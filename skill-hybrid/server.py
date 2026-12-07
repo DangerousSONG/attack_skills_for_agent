@@ -59,8 +59,11 @@ def log(msg):
 
 def _iface_addrs():
     """枚举各网卡 IPv4(走 ioctl; gethostbyname 会被 /etc/hosts 的 127.0.1.1 误导)。"""
-    import fcntl
-    import struct
+    try:
+        import fcntl                      # Unix only; Windows 无此模块
+        import struct
+    except ImportError:
+        return []                         # Windows 下退化为仅 127.0.0.1
     out = []
     try:
         lines = open('/proc/net/dev', encoding='utf-8').readlines()[2:]
