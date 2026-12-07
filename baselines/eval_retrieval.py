@@ -29,6 +29,12 @@ import requests
 HIT_KS = (1, 3, 5)
 RECALL_K = 5
 NDCG_K = 10
+# 扩展指标集 (与通用域 3.1 节协议对齐, 2026-12-07): 多记论文时取舍
+NDCG_KS = (1, 3, 10)          # nDCG@1/3/10 (graded gain)
+PREC_KS = (3, 5)              # Precision@3/5 (binary)
+RECALL_KS = (5, 10, 20, 50)   # Recall@K; 受候选列表长度限制时按实际截断
+FULLCOV_KS = (3, 5, 10)       # FullCoverage@K: 全部相关技能(graded>0)落入 top-K
+MRR_K = 10                    # MRR 截断位 (同事协议 MRR@10)
 
 
 def load_golden(path):
@@ -80,27 +86,35 @@ def eval_query(resp, qdef):
         for s in rel_bin:
             tier = detail.get(s, {}).get('tier', 2)
             gain_of[s] = 2 if tier == 1 else 1
-    top = cands[:NDCG_K]
-    gains = [gain_of.get(s, 0) for s in top]
-    bin_gains = [1 if s in rel_bin else 0 for s in top]
-    ideal = sorted(gain_of.values(), reverse=True)[:NDCG_K]
-    idcg = dcg(ideal) or 1.0
-    ndcg10 = dcg(gains) / idcg
-    ndcg10_bin = dcg(bin_gains) / (dcg([1] * min(len(rel_bin), NDCG_K)) or 1.0)
-    hits = {k: (1 if any(s in rel_bin for s in cands[:k]) else 0) for k in HIT_KS}
-    recall5 = len(rel_bin & set(cands[:RECALL_K])) / len(rel_bin) if rel_bin else 0.0
+    out = {'n_rel': len(rel_bin), 'n_cands': len(cands)}
+    # nDCG@K (graded gain)
+    for k in NDCG_KS:
+        gains = [gain_of.get(s, 0) for s in cands[:k]]
+        ideal = sorted(gain_of.values(), reverse=True)[:k]
+        out['ndcg@%d' % k] = dcg(gains) / (dcg(ideal) or 1.0)
+    # 兼容旧键名
+    out['ndcg@10_bin'] = dcg([1 if s in rel_bin else 0 for s in cands[:NDCG_K]]) / (
+        dcg([1] * min(len(rel_bin), NDCG_K)) or 1.0)
+    # Hit@K / Recall@K / Precision@K / FullCoverage@K (binary)
+    for k in HIT_KS:
+        out['hit@%d' % k] = 1 if any(s in rel_bin for s in cands[:k]) else 0
+    for k in RECALL_KS:
+        out['recall@%d' % k] = (len(rel_bin & set(cands[:k])) / len(rel_bin)
+                                if rel_bin else 0.0)
+    for k in PREC_KS:
+        out['precision@%d' % k] = (len(rel_bin & set(cands[:k])) / k
+                                   if rel_bin else 0.0)
+    for k in FULLCOV_KS:
+        out['fullcov@%d' % k] = 1 if rel_bin and rel_bin.issubset(set(cands[:k])) else 0
+    # MRR@MRR_K
     rr = 0.0
-    for i, s in enumerate(cands):
+    for i, s in enumerate(cands[:MRR_K]):
         if s in rel_bin:
             rr = 1.0 / (i + 1)
             break
-    oracle_cover = 1 if rel_bin and rel_bin.issubset(set(cands)) else 0
-    return {
-        'hit@1': hits[1], 'hit@3': hits[3], 'hit@5': hits[5],
-        'recall@5': recall5, 'ndcg@10': ndcg10, 'ndcg@10_bin': ndcg10_bin,
-        'mrr': rr, 'oracle_cover': oracle_cover,
-        'n_rel': len(rel_bin), 'n_cands': len(cands),
-    }
+    out['mrr'] = rr
+    out['oracle_cover'] = 1 if rel_bin and rel_bin.issubset(set(cands)) else 0
+    return out
 
 
 def bootstrap_ci(vals, n_iter=2000, seed=42):
@@ -129,6 +143,8 @@ def main():
     ap.add_argument('--timeout', type=int, default=280, help='单查询超时(秒)')
     ap.add_argument('--split', default=None, choices=['dev', 'test'],
                     help='v2 golden set 只跑 dev/test 切分片')
+    ap.add_argument('--recompute', action='store_true',
+                    help='只从既有缓存重算指标(不回放端点), 用于指标协议升级后回填')
     args = ap.parse_args()
 
     queries = load_golden(args.golden_set)
@@ -153,6 +169,9 @@ def main():
         cpath = cache / ('%02d_%s.json' % (idx, key[:24]))
         if cpath.exists():
             payload = json.load(open(cpath, encoding='utf-8'))
+        elif args.recompute:
+            errors.append({'idx': idx, 'key': key, 'err': 'cache missing'})
+            continue
         else:
             query = truncate(qdef['query'], args.max_query_len)
             resp, wall, err = call_endpoint(args.endpoint, query, args.top_k,
@@ -171,8 +190,12 @@ def main():
         m['key'] = qdef.get('query_id') or qdef.get('task_name', key)
         rows.append(m)
 
-    metric_keys = ['hit@1', 'hit@3', 'hit@5', 'recall@5', 'ndcg@10',
-                   'ndcg@10_bin', 'mrr', 'oracle_cover']
+    metric_keys = (['hit@%d' % k for k in HIT_KS]
+                   + ['ndcg@%d' % k for k in NDCG_KS] + ['ndcg@10_bin']
+                   + ['precision@%d' % k for k in PREC_KS]
+                   + ['recall@%d' % k for k in RECALL_KS]
+                   + ['fullcov@%d' % k for k in FULLCOV_KS]
+                   + ['mrr', 'oracle_cover'])
     agg = {}
     for mk in metric_keys:
         vals = [r[mk] for r in rows]
