@@ -72,6 +72,10 @@ CVE_RE = re.compile(r'CVE-\d{4}-\d{4,7}', re.I)
 BODY_INDEX = os.environ.get('SKILL_BODY_INDEX', '') not in ('', '0', 'false')
 BODY_FRAG_CHARS = int(os.environ.get('SKILL_BODY_FRAG_CHARS', '512'))   # 片段目标长度
 BODY_MAX_FRAGS = int(os.environ.get('SKILL_BODY_MAX_FRAGS', '6'))       # 每条技能最多片段数
+# 第4路 RRF 权重: body 通道的职责是"把 paraphrase 金标救回候选池"(进 pool 即可),
+# 不负责推头部——等权会把语义近邻抬进 CE 头部造成翻牌(2026-12-07 test 误差分析:
+# 5 条 Hit@1 丢失中 4 条是 off-top1 被挤到第 2 位)。降权后 recall 增益保留、头部噪音减少。
+BODY_RRF_WEIGHT = float(os.environ.get('SKILL_BODY_RRF_WEIGHT', '1'))
 BODY_FENCE_RE = re.compile(r'```.*?```', re.S)      # 剥代码块 (攻击技能 body 大量 payload)
 BODY_INLINE_RE = re.compile(r'`[^`\n]*`')          # 剥行内代码
 
@@ -364,7 +368,7 @@ class HybridRouter(object):
             rm_be = self._rank_map(np.array([slug_best.get(s, -1.0) for s in slugs]),
                                    slugs)
         fused = {s: (1.0 / (K0 + rm_t[s]) + 1.0 / (K0 + rm_b[s]) + 1.0 / (K0 + rm_e[s])
-                     + (1.0 / (K0 + rm_be[s]) if rm_be else 0.0))
+                     + (BODY_RRF_WEIGHT / (K0 + rm_be[s]) if rm_be else 0.0))
                  for s in slugs}
         cands = sorted(slugs, key=lambda s: -fused[s])[:pool]
         for s in pinned:
@@ -385,8 +389,18 @@ class HybridRouter(object):
             depth = 0
             why = 'l1-pinned'                     # 实体精确命中, 无需 CE 确认
         elif l2_top_sim >= LOW_SIM_TAU:
-            depth = CE_SHALLOW
-            why = 'strong-keyword-signal'         # 词面强信号, 浅排即可
+            # body 通道激活时升深档: 它会把语义近邻塞进头部, 浅排深度(10)可能让
+            # keyword 强候选被挤出头部队列而漏排 (2026-12-07 test 误差分析 B 类:
+            # q032/q050 原 top1 跌到 11/12 位未被 CE 覆盖)。仅 body 参与头部时触发,
+            # 纯 keyword 查询保持浅排延迟。
+            body_in_head = bool(rm_be and any(rm_be.get(s, 10 ** 9) <= CE_SHALLOW
+                                              for s in cands[:CE_SHALLOW]))
+            if body_in_head:
+                depth = CE_DEEP
+                why = 'strong-keyword+body-channel'
+            else:
+                depth = CE_SHALLOW
+                why = 'strong-keyword-signal'         # 词面强信号, 浅排即可
         else:
             depth = CE_DEEP
             why = 'weak-signal'                   # 弱信号/语义改写, 深排修头部
@@ -434,6 +448,7 @@ class HybridRouter(object):
                      'low_confidence': (not pinned) and l2_top_sim < LOW_SIM_TAU,
                      'emb_model': EMB_MODEL,
                      'body_index': self.body is not None,
+                     'body_rrf_weight': BODY_RRF_WEIGHT if self.body is not None else 0,
                      'recall_ms': round(1000 * t_recall, 1),
                      'ce_ms': round(1000 * t_ce, 1)},
         }
