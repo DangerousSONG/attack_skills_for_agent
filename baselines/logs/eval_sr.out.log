@@ -1,0 +1,20 @@
+split=test: 70 queries
+== http://127.0.0.1:8793/search ==
+evaluated 63/70 queries, 7 errors
+  ERR [q016] timeout
+  ERR [q017] timeout
+  ERR [q019] timeout
+  ERR [q020] timeout
+  ERR [q021] timeout
+  hit@1          0.4603  CI95 [0.3333, 0.5873]
+  hit@3          0.6984  CI95 [0.5873, 0.8095]
+  hit@5          0.7778  CI95 [0.6667, 0.8730]
+  recall@5       0.3988  CI95 [0.3207, 0.4793]
+  ndcg@10        0.4871  CI95 [0.4076, 0.5680]
+  ndcg@10_bin    0.4530  CI95 [0.3767, 0.5339]
+  mrr            0.5914  CI95 [0.4927, 0.6902]
+  oracle_cover   0.2063  CI95 [0.1111, 0.3016]
+  oracle_ratio   0.2063
+  latency p50/p95 = 190396/716607 ms
+  llm_calls mean/p95 = 0.0/0
+saved -> D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\baselines\results\sr_v2test.json

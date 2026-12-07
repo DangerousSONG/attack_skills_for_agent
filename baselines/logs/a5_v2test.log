@@ -1,0 +1,14 @@
+split=test: 70 queries
+== http://127.0.0.1:8791/tree_search ==
+evaluated 70/70 queries, 0 errors
+  hit@1          0.3143  CI95 [0.2143, 0.4286]
+  hit@3          0.4000  CI95 [0.2857, 0.5143]
+  hit@5          0.4571  CI95 [0.3429, 0.5857]
+  recall@5       0.1959  CI95 [0.1335, 0.2610]
+  ndcg@10        0.2532  CI95 [0.1782, 0.3288]
+  ndcg@10_bin    0.2275  CI95 [0.1582, 0.2993]
+  mrr            0.3666  CI95 [0.2633, 0.4768]
+  oracle_cover   0.0429  CI95 [0.0000, 0.1000]
+  oracle_ratio   0.0429
+  latency p50/p95 = 12766/35273 ms
+saved -> baselines\results\a5_v2test.json

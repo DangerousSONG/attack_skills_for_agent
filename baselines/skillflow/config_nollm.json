@@ -1,0 +1,42 @@
+{
+ "index": {
+  "input_corpus_path": "D:\\\u653b\u9632\u5e73\u53f0\\\u653b\u9632\u6f14\u7ec3-\u5609\u8c6a\\\u653b\u9632\u6f14\u7ec3-\u5609\u8c6a\\main-latest\\baselines\\skillflow\\corpus_996",
+  "output_index_path": "D:\\study-cache\\sf_index_996"
+ },
+ "models": {
+  "retriever": {
+   "top_k": 100,
+   "model_name": "C:\\Users\\songjiarui\\.cache\\huggingface\\hub\\models--BAAI--bge-base-en-v1.5\\snapshots\\a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+   "query_prompt": "Represent this sentence for searching relevant passages: ",
+   "batch_size": 64,
+   "query_gen": {
+    "enabled": false
+   }
+  },
+  "reranker": {
+   "enabled": true,
+   "input_top_k": 100,
+   "model_name": "D:\\\u653b\u9632\u5e73\u53f0\\\u653b\u9632\u6f14\u7ec3-\u5609\u8c6a\\\u653b\u9632\u6f14\u7ec3-\u5609\u8c6a\\main-latest\\baselines\\_models\\bge-reranker-v2-m3",
+   "batch_size": 32,
+   "max_content_chars": 512,
+   "query_gen": {
+    "enabled": false
+   }
+  },
+  "deep_reranker": {
+   "enabled": false,
+   "input_top_k": 100,
+   "model_name": "D:\\\u653b\u9632\u5e73\u53f0\\\u653b\u9632\u6f14\u7ec3-\u5609\u8c6a\\\u653b\u9632\u6f14\u7ec3-\u5609\u8c6a\\main-latest\\baselines\\_models\\bge-reranker-v2-m3",
+   "batch_size": 32,
+   "max_content_chars": 512,
+   "query_gen": {
+    "enabled": false
+   }
+  },
+  "selector": {
+   "enabled": false,
+   "input_top_k": 5,
+   "model": "none"
+  }
+ }
+}

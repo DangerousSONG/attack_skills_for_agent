@@ -1,0 +1,88 @@
+{
+ "endpoint": "http://127.0.0.1:8791/tree_search",
+ "golden_set": "D:/研究/攻防演练实验/golden_set/golden_set.json",
+ "n_queries_total": 1,
+ "n_evaluated": 1,
+ "n_errors": 0,
+ "errors": [],
+ "max_query_len": 1500,
+ "metrics": {
+  "hit@1": {
+   "mean": 1.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "hit@3": {
+   "mean": 1.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "hit@5": {
+   "mean": 1.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recall@5": {
+   "mean": 0.25,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "ndcg@10": {
+   "mean": 0.4269,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "ndcg@10_bin": {
+   "mean": 0.4695,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "mrr": {
+   "mean": 1.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "oracle_cover": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latency_ms": {
+   "p50": 143336.4,
+   "p95": 143336.4
+  },
+  "oracle_ratio": 0.0
+ },
+ "per_query": [
+  {
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@5": 1,
+   "recall@5": 0.25,
+   "ndcg@10": 0.42688291142521867,
+   "ndcg@10_bin": 0.46945447024602915,
+   "mrr": 1.0,
+   "oracle_cover": 0,
+   "n_rel": 12,
+   "n_cands": 10,
+   "latency_ms": 143336.4,
+   "key": "devsecops-supply-chain"
+  }
+ ]
+}

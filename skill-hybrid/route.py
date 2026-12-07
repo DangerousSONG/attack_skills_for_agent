@@ -55,8 +55,8 @@ INDEX_DIR = os.path.join(HERE, '_index%s' % ('_' + _TAG if _TAG else ''))
 REGISTRY = os.path.join(HERE, 'entity_registry.json')
 REGISTERED = {'attack-skill-router', 'engagement-discipline', 'java-deserialization-gadget-selector'}
 
-EMB_MODEL = 'BAAI/bge-m3'                # 多语言 1024 维 (语料 description 中英混排)
-RERANK_MODEL = 'BAAI/bge-reranker-v2-m3'
+EMB_MODEL = os.environ.get('SKILL_EMB_MODEL', 'BAAI/bge-m3')   # 多语言 1024 维 (语料 description 中英混排)
+RERANK_MODEL = os.environ.get('SKILL_RERANK_MODEL', 'BAAI/bge-reranker-v2-m3')
 K0 = 60                                  # RRF 平滑常数, 与 rag 一致
 POOL = 40                                # RRF 融合候选池
 CE_DEEP, CE_SHALLOW = 40, 10             # 自适应深度两档
@@ -161,11 +161,20 @@ def model_path(hub_id):
     return local if os.path.isdir(local) else hub_id
 
 
+def _emb_cache_name():
+    """EMB_MODEL 可能是 hub id 或本地路径, 统一转成 Windows 安全文件名。"""
+    import hashlib
+    tag = re.sub(r'[^A-Za-z0-9._-]', '_', EMB_MODEL.replace('\\', '/').replace('/', '__'))
+    if len(tag) > 48:
+        tag = tag[:32] + '-' + hashlib.md5(EMB_MODEL.encode('utf-8')).hexdigest()[:8]
+    return tag
+
+
 def load_embeddings(slugs, texts, rebuild=False):
     """全库 embedding 按模型名缓存在本文件夹 _index/。"""
     from sentence_transformers import SentenceTransformer
     os.makedirs(INDEX_DIR, exist_ok=True)
-    path = os.path.join(INDEX_DIR, 'l1_embs_%s.npz' % EMB_MODEL.replace('/', '__'))
+    path = os.path.join(INDEX_DIR, 'l1_embs_%s.npz' % _emb_cache_name())
     model = SentenceTransformer(model_path(EMB_MODEL))
     if not rebuild and os.path.exists(path):
         z = np.load(path)

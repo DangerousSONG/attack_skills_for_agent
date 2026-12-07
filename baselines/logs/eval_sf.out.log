@@ -1,0 +1,15 @@
+split=test: 70 queries
+== http://127.0.0.1:8792/search ==
+evaluated 70/70 queries, 0 errors
+  hit@1          0.3857  CI95 [0.2714, 0.5000]
+  hit@3          0.5143  CI95 [0.4000, 0.6429]
+  hit@5          0.5714  CI95 [0.4571, 0.6857]
+  recall@5       0.2690  CI95 [0.1960, 0.3466]
+  ndcg@10        0.3362  CI95 [0.2570, 0.4216]
+  ndcg@10_bin    0.3117  CI95 [0.2381, 0.3937]
+  mrr            0.4657  CI95 [0.3621, 0.5751]
+  oracle_cover   0.0857  CI95 [0.0286, 0.1571]
+  oracle_ratio   0.0857
+  latency p50/p95 = 138543/168583 ms
+  llm_calls mean/p95 = 0.0/0
+saved -> D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\baselines\results\sf_v2test.json

@@ -1,0 +1,6 @@
+[sr] device=cpu, 加载 SkillRouter-Embedding-0.6B ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   6%|▌         | 18/310 [00:00<00:01, 179.16it/s]Loading weights:  12%|█▏        | 36/310 [00:00<00:02, 129.24it/s]Loading weights:  16%|█▌        | 50/310 [00:00<00:02, 117.80it/s]Loading weights:  20%|██        | 63/310 [00:00<00:03, 79.46it/s] Loading weights: 100%|██████████| 310/310 [00:00<00:00, 460.56it/s]
+[sr] 加载 SkillRouter-Reranker-0.6B ...
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   5%|▌         | 16/310 [00:00<00:01, 159.45it/s]Loading weights:  10%|█         | 32/310 [00:00<00:02, 127.72it/s]Loading weights:  15%|█▍        | 46/310 [00:00<00:02, 114.28it/s]Loading weights:  19%|█▊        | 58/310 [00:00<00:02, 110.03it/s]Loading weights:  23%|██▎       | 70/310 [00:00<00:02, 106.17it/s]Loading weights:  28%|██▊       | 87/310 [00:00<00:01, 118.07it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 393.84it/s]
+[sr] 预编码 996 技能(COLN CPU 需数分钟) ...

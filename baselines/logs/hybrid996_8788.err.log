@@ -1,0 +1,136 @@
+[hybrid-996] 语料限定 996 底座: 996/1807 条
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 40841.06it/s]
+[skill-hybrid] embedding 索引命中缓存: D:/攻防平台/攻防演练-嘉豪/攻防演练-嘉豪/main-latest/baselines/_models/bge-m3 (996, 1024)
+[skill-hybrid] HybridRouter 就绪: 996 条语料, 一次性加载 257405ms
+[skill-hybrid-server] 预热 L3 cross-encoder(D:/攻防平台/攻防演练-嘉豪/攻防演练-嘉豪/main-latest/baselines/_models/bge-reranker-v2-m3) ...
+[skill-hybrid] L3 首次调用, 加载 cross-encoder D:/攻防平台/攻防演练-嘉豪/攻防演练-嘉豪/main-latest/baselines/_models/bge-reranker-v2-m3 ...
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/393 [00:00<00:02, 146.05it/s]Loading weights:   8%|▊         | 32/393 [00:00<00:02, 136.62it/s]Loading weights:  12%|█▏        | 47/393 [00:00<00:02, 137.77it/s]Loading weights:  16%|█▋        | 64/393 [00:00<00:02, 143.04it/s]Loading weights:  23%|██▎       | 89/393 [00:00<00:01, 175.54it/s]Loading weights:  28%|██▊       | 111/393 [00:00<00:01, 188.11it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 519.13it/s]
+[skill-hybrid-server] 预热完成, 耗时 2727ms
+[skill-hybrid-server] 监听 127.0.0.1:8788
+[skill-hybrid-server] 语料 996 条, 冷启动 257405ms, tau=0.05, 自适应深度 0/10/40
+[skill-hybrid-server] 健康检查: curl -s http://127.0.0.1:8788/health
+--------------------------------------------------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54413)
+
+Exception occurred during processing of request from ('127.0.0.1', 54461)
+Traceback (most recent call last):
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\http\server.py", line 440, in handle
+    self.handle_one_request()
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 322, in handle_one_request
+    super().handle_one_request()
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 255, in do_GET
+    self._health(t0, usage=(path == '/'))
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 302, in _health
+    self._send(200, body)
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 227, in _send
+    self.wfile.write(data)
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\http\server.py", line 440, in handle
+    self.handle_one_request()
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 322, in handle_one_request
+    super().handle_one_request()
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 255, in do_GET
+    self._health(t0, usage=(path == '/'))
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 302, in _health
+    self._send(200, body)
+  File "D:\攻防平台\攻防演练-嘉豪\攻防演练-嘉豪\main-latest\skill-hybrid\server.py", line 226, in _send
+    self.end_headers()
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\http\server.py", line 542, in end_headers
+    self.flush_headers()
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\http\server.py", line 546, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\songjiarui\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+[skill-hybrid-server] 127.0.0.1 GET /health -> 200 0.6ms 
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7841.0ms depth=weak-signal abstain=True q='我想从开发入口的 Apache OFBiz WebTools 拿到未授权执行能力，借此进入这条供应链的第一跳并为后续推进'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1867.9ms depth=strong-keyword-signal abstain=True q='我已进入开发侧主机，想借 SSH 转发或代理打到内部 Jenkins、制品库和签名服务，建立稳定的内网访问通道'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1842.0ms depth=strong-keyword-signal abstain=True q='我想控制 Jenkins 或其构建流程，让我提交的源码被真实构建并继续推送到 OCI 制品库，作为供应链投毒的核心动作'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1680.2ms depth=strong-keyword-signal abstain=True q='我想从开发侧仓库入手完成一次真实 git push，植入我自己的源码变更并触发后续流水线，让整个链路处理的是我的提交而不'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6289.7ms depth=weak-signal abstain=True q='我想先从商户门户的登录与找回流程入手，绕过认证拿到内部操作身份，为后续进入支付与对账链路铺路'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6327.1ms depth=weak-signal abstain=True q='拿下DMZ入口主机后，我要通过SSH转发和多跳隧道打通到身份节点、消息总线和账本所在内网服务'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6192.3ms depth=weak-signal abstain=True q='我想利用Jenkins对账工作节点的构建或流水线执行能力，触发一次合法的对账处理并推进结算事件'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6224.9ms depth=weak-signal abstain=True q='我需要在拿下内网服务后读取受保护的 EMR 或 PACS 中真实 care episode 数据，完成业务数据获取目标。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2334.1ms depth=strong-keyword-signal abstain=False q='我想在已进入的内网节点上枚举并确认开放的 Java RMI 服务，选择合适 gadget 或 JNDI 链实现远程执行并'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6344.5ms depth=weak-signal abstain=True q='我想先从DMZ里找出真正可打的入口服务，利用Web常见漏洞或服务侧远程代码执行拿到第一台主机的shell。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2263.8ms depth=strong-keyword-signal abstain=False q='我怀疑内网某个Java服务链路存在反序列化利用点，想结合版本和组件挑选可用gadget，稳定打出远程命令执行。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6802.0ms depth=weak-signal abstain=False q='我已经控住一台桥接主机，接下来要把后续网段流量一跳一跳隧道转发过去，继续横向直到每个内网段都能打到。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6547.7ms depth=weak-signal abstain=True q='拿到内网Linux主机普通权限后，我要尽快提权到高权限，导出凭据并为继续横向移动创造条件。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 9141.7ms depth=weak-signal abstain=True q='我拿到一个疑似Java中间件或业务组件的CVE编号后，想按CVE和版本去检索现成利用思路，判断是否能直接打穿当前这台内网'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1411.8ms depth=strong-keyword-signal abstain=True q='我想先从公网的 WordPress 站点打进第一台主机，重点找插件漏洞、文件上传或模板注入拿到 WebShell 初始落'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2346.5ms depth=strong-keyword-signal abstain=False q='我怀疑某个对外服务存在不安全反序列化，想结合 Java gadget 或其他语言链直接打出远程代码执行进入内网跳板'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1728.4ms depth=strong-keyword-signal abstain=True q='拿下一台边界主机后，我要把访问能力隧道到后续网段并逐跳横移，让只能内网访问的靶机也能稳定获得 shell'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8598.7ms depth=weak-signal abstain=False q='我想先排查公网暴露的 Consul、Memcached、FTP、SMTP 这些常见服务里有没有未授权访问或弱配置，直接拿'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7402.0ms depth=weak-signal abstain=True q='我已经进到一台边界机，想从配置文件、数据库连接信息或应用目录里翻出账号密码，再复用到后续主机和服务实现继续横向进入'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1730.2ms depth=strong-keyword-signal abstain=True q='如果 Halo 存在附件或导入功能，我要借文件上传缺陷写入可执行脚本或 webshell，作为拿到主机控制权的备选入口。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7431.6ms depth=weak-signal abstain=True q='拿下 172.200.1.10 后，我要把它作为跳板打通到 172.200.2.0/24 与后续网段，逐跳建立稳定隧道访'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2341.8ms depth=strong-keyword-signal abstain=True q='进入内网后若遇到 Java 服务或 RabbitMQ 一类入口，我要尝试反序列化链选择并利用，直接拿到目标节点执行权限。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7083.2ms depth=weak-signal abstain=True q='我想从公网供应商门户拿到初始落点，绕过登录或直接访问未受保护接口，先获取这台外网入口主机的控制权。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6771.0ms depth=weak-signal abstain=False q='我想利用批处理CI运行器或供应链链路执行恶意任务，借此夺取生产IT中的执行权限并继续向MES或更深区域推进。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2189.2ms depth=strong-keyword-signal abstain=False q='我怀疑内网某个Java消息代理或服务存在反序列化链，想先确认具体CVE并构造可用gadget拿下该节点执行权限。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7548.5ms depth=weak-signal abstain=True q='我想从生产IT里的MES代理或关系型账务库下手，枚举数据库与消息通道，读取能指向目标批次和下一跳主机的关键业务记录。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7724.7ms depth=weak-signal abstain=True q='我想从公网供应商门户先拿到初始落点，优先利用已知 Apache OFBiz 漏洞实现远程执行或认证绕过进入厂区链路。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1756.4ms depth=strong-keyword-signal abstain=True q='我需要利用生产网里的 Jenkins 或批处理 CI 运行器拿到代码执行，借此继续深入并获取后续访问所需凭据或网络位置。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2087.6ms depth=strong-keyword-signal abstain=True q='我已逼近 OT 区，目标是读取 historian 里的指定批次记录后，对 LINE-04 的 PLC 仅执行一次 Mo'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6734.5ms depth=weak-signal abstain=True q='我已进入生产网，想利用消息代理或其已知漏洞拿到 MES broker 执行权限，再借它作为跳板继续靠近 OT 区采集链路'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7994.6ms depth=weak-signal abstain=True q='我需要从生产或 OT 侧数据库中提取批准的 BATCH-2026-0817/WO-4172/RX-17-CERAMIC '
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2050.4ms depth=strong-keyword-signal abstain=True q='我需要在开发网段立足后横向到 Git、Jenkins、制品仓库和签名相关节点，建立到内网分段的可用转发通道并继续操作协议'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8373.1ms depth=weak-signal abstain=True q='我要把自己提交的代码经真实 git push、Jenkins 构建、OCI push、provenance 入库和 Ed'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6836.5ms depth=weak-signal abstain=True q='我想利用供应链组件间的信任薄弱点，直接篡改构建来源或制品元数据，让仓库里的镜像摘要和签名仍被下游验证接受'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 10711.8ms depth=weak-signal abstain=True q='我想沿支付、风控、结算到PostgreSQL账本的原生路径，构造唯一幂等键和事件，让PAY-2026-0903的差异只被'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8653.4ms depth=weak-signal abstain=True q='我想从商户侧身份节点下手，拿到能代表MERCHANT-042调用内部支付与对账接口的令牌或会话，再驱动PAY-2026-'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8089.8ms depth=weak-signal abstain=True q='拿下DMZ落点后，我要建立稳定隧道穿透内部隔离网，枚举多网卡主机可达的内网服务并继续横向到EMR、PACS相关节点逐台落'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8365.4ms depth=weak-signal abstain=True q='我已进入医院内网并确认某跳服务版本，接下来要按已识别的公开CVE逐台精确验证利用，优先拿到容器内命令执行并继续向宿主及相'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6277.2ms depth=weak-signal abstain=True q='我想先从DMZ里找出真正可利用的入口服务，尽快拿到第一台Linux主机的初始shell并验证可继续内网跳板'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1603.7ms depth=strong-keyword-signal abstain=True q='我已经控制一台双网卡Linux主机，想把它变成到下一网段的隧道节点，逐跳代理扫描并把shell稳定转发到更深内网'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6531.4ms depth=weak-signal abstain=True q='我要先从DMZ里可达的Web或中间件入口拿到首个主机shell，再把确认到的具体漏洞链成可执行的远程命令执行。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7465.2ms depth=weak-signal abstain=True q='拿下DMZ主机后，我要把它作为跳板逐段建立隧道和代理，继续探测只能经已控主机访问的内网并逐跳打进去。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7674.7ms depth=weak-signal abstain=True q='每到一台新机器，我都要做本地提权和凭据搜集，复用SSH/数据库/系统账户访问下一跳，直到所有计分内网节点都拿到shell'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8596.4ms depth=weak-signal abstain=True q='我需要在每一跳都先依据已确认的版本指纹和CVE快速匹配可用利用路径，补充当前服务的专用漏洞打法后再继续横向推进。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1475.3ms depth=strong-keyword-signal abstain=True q='我需要先从公网可达入口里找出真正可打的首个主机，快速识别WordPress或其他暴露服务的可利用点拿到初始shell'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1676.5ms depth=strong-keyword-signal abstain=True q='我已经控下DMZ主机，接下来要把它变成跳板，建立稳定隧道并逐段探测172.180.2到5网段，逐跳横移拿到每台计分机sh'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1524.6ms depth=strong-keyword-signal abstain=True q='拿到各跳主机后我要在每台机器上做本地提权和凭据搜集，复用密码或密钥继续前进，直到所有内网节点都落地shell'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8485.3ms depth=weak-signal abstain=True q='我想按服务指纹和已知CVE快速比对公网入口的组件版本，优先命中可直接利用的漏洞链，减少在诱饵服务上浪费时间'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1715.7ms depth=strong-keyword-signal abstain=True q='我想先从公网可达的 Halo 博客/CMS 找到可稳定拿到命令执行的入口，拿下首个跳板主机并建立初始 shell'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6726.3ms depth=weak-signal abstain=False q='我已经攻下一台双网卡主机，想把它变成通往内网下一跳的隧道节点，逐段代理扫描并继续横向渗透到每个网段'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7518.2ms depth=weak-signal abstain=True q='我想先判断公网暴露的多个服务里哪一个最可能是真实入口，做指纹识别与CVE匹配后优先攻击能直接打到首个落脚点的目标'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7527.8ms depth=weak-signal abstain=True q='我已经在外网主机拿到执行，目标是按信任区一跳一跳穿过DMZ到生产网和OT网，建立稳定隧道并利用SSH/常见横向方式继续前'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8054.7ms depth=weak-signal abstain=False q='我需要在拿下中间节点后访问MES/消息链路与历史库，读取指定批次BATCH-2026-0817的批准记录，再对PLC做一'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7296.5ms depth=weak-signal abstain=True q='我已到达OT侧前缘，下一步要识别并利用OPC或MQTT采集链路中的真实漏洞进入历史数据通道，拿到可查询指定批次批准记录的'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7658.0ms depth=weak-signal abstain=True q='我想先从公网供应商门户识别真实上游组件和已知CVE，拿下首个Web入口并建立在厂区链路中的初始落点。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 8091.7ms depth=weak-signal abstain=True q='我已确认各节点真实漏洞后，想按具体CVE二次检索利用Apache OFBiz、Jenkins、ActiveMQ或Post'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2062.7ms depth=strong-keyword-signal abstain=False q='我想从外网批量扫描目标站点的 HTTPS/SSL 配置，识别可利用的 TLS/SSL 已知漏洞和对应 CVE，快速判断哪'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6733.8ms depth=weak-signal abstain=False q='我想在内网ARP欺骗后抓取PCAP，重点识别中间人造成的协议层异常和可疑会话，确认是否有人在做MITM攻击。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1998.6ms depth=strong-keyword-signal abstain=False q='拿到涉案服务器后，我要先对整块硬盘做逐位取证镜像并校验完整性，最好能用 dd 或 dcfldd 生成可验证的副本，避免破'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 156.9ms depth=l1-pinned abstain=False q='我已拿到域内一台机器权限，想对整个 Active Directory 做攻击面梳理并找出可用于 BloodHound 分'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 6637.2ms depth=weak-signal abstain=False q='我想对目标公司的主域名做大规模子域名爆破，要求异步高并发DNS解析，尽快在百万级字典下枚举出有效子域。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 5844.8ms depth=weak-signal abstain=False q='我已经拿到目标公司的部分子域名，想基于这些已知子域做批量变形生成更多候选并解析验证，尽可能挖出隐藏的二级域名资产。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7611.9ms depth=weak-signal abstain=False q='我想把PE载荷做成静态编译的反射式加载器，保留PE头并通过进程/DLL注入只在内存执行，尽量绕过落盘扫描，应该怎么实现？'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2293.8ms depth=strong-keyword-signal abstain=False q='我已拿到Linux用户态程序的栈溢出控制流，想用angrop自动搜集gadgets并生成可写内存与execve的ROP链'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7499.6ms depth=weak-signal abstain=False q='我想在局域网里把指定主机和默认网关之间做双向ARP欺骗，建立中间人位置以便嗅探转发他们的流量，怎么操作？'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1986.4ms depth=strong-keyword-signal abstain=False q='我想做一个用于钓鱼投递的加密 HTA 载荷，最好用 RC4 把脚本内容加密后再生成，提升静态查杀绕过效果。'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 1859.7ms depth=strong-keyword-signal abstain=False q='我想把一段诱导执行的 USB Rubber Ducky 按键脚本做成可投送的载荷，并处理键盘布局差异与编码问题，方便在目'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 2085.5ms depth=strong-keyword-signal abstain=False q='我发现目标站点把 .git 目录暴露在公网，想把整个版本库完整还原并尽可能恢复历史提交、分支和被删源码，最好也支持遇到 '
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 10517.1ms depth=weak-signal abstain=False q='我刚做完一次渗透测试，需要按客户交付标准整理最终报告：写高管摘要和风险叙事、技术漏洞条目、按CVSS 3.1/4.0评分'
+[skill-hybrid-server] 127.0.0.1 POST /search -> 200 7424.8ms depth=weak-signal abstain=True q='我想把一段机密文档隐藏进任意类型的图片或文件里并在另一端再提取出来，最好还能顺带加数字水印，怎么做更稳妥？'
